@@ -126,7 +126,7 @@ export default function BlogPost() {
             name: "TechNova",
             logo: {
               "@type": "ImageObject",
-              url: "https://technova.example/technova-logo.svg",
+              url: "https://technova.example/technova-profile.png",
             },
           },
           articleSection: post.category,

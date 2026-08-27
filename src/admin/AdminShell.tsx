@@ -291,11 +291,16 @@ export default function AdminShell({
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center gap-3 border-b border-[hsl(var(--admin-border))] px-4">
-        <img
-          src="/technova-logo.svg"
-          alt="TechNova"
-          className="size-9 rounded-full border border-primary/20 bg-card object-contain shadow-[0_0_20px_-8px_hsl(var(--primary)/0.65)]"
-        />
+        <div className="relative size-9 shrink-0 overflow-hidden rounded-full border border-primary/20 bg-card shadow-[0_0_20px_-8px_hsl(var(--primary)/0.65)]">
+          <img
+            src="/technova-profile.png"
+            alt="TechNova emblem"
+            className="absolute max-w-none"
+            width={101}
+            height={101}
+            style={{ width: "280%", height: "280%", left: "-99%", top: "-59%" }}
+          />
+        </div>
         {!collapsed && (
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">TechNova</p>

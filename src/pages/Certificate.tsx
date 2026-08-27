@@ -71,7 +71,7 @@ export default function Certificate() {
       <div className="certificate-ribbon certificate-ribbon-right absolute right-0 top-[34%] h-[37%] w-[4.1%]" />
 
       <div className="absolute inset-x-[6.6%] top-[4.4%] z-10 flex items-start justify-between">
-        <div className="flex items-center gap-[1vw]"><img src="/technova-logo.svg" alt="TechNova logo" className="h-[clamp(38px,6.4vw,90px)] w-[clamp(38px,6.4vw,90px)] shrink-0 object-contain" /><div className="hidden sm:block"><p className="text-[clamp(9px,1vw,14px)] font-bold uppercase tracking-[.13em] text-[#0A1424]">TechNova</p><p className="max-w-[230px] text-[clamp(6px,.62vw,9px)] uppercase tracking-[.12em] text-slate-500">Learning · Innovation · Partnership</p></div></div>
+        <div className="flex items-center gap-[1vw]"><img src="/technova-profile.png" alt="TechNova logo" className="h-[clamp(38px,6.4vw,90px)] w-[clamp(38px,6.4vw,90px)] shrink-0 rounded-[18%] object-cover" /><div className="hidden sm:block"><p className="text-[clamp(9px,1vw,14px)] font-bold uppercase tracking-[.13em] text-[#0A1424]">TechNova</p><p className="max-w-[230px] text-[clamp(6px,.62vw,9px)] uppercase tracking-[.12em] text-slate-500">Learning · Innovation · Partnership</p></div></div>
         <div className="hidden items-center gap-[1vw] text-right sm:flex"><div><p className="text-[clamp(9px,1vw,14px)] font-bold uppercase tracking-[.13em] text-[#0A1424]">Verified credential</p><p className="max-w-[270px] text-[clamp(6px,.62vw,9px)] uppercase tracking-[.1em] text-slate-500">Issued from an auditable completion record</p></div><ShieldCheck className="h-[clamp(30px,4.8vw,68px)] w-[clamp(30px,4.8vw,68px)] text-[#22D3EE]" /></div>
       </div>
 
@@ -91,7 +91,7 @@ export default function Certificate() {
         <div className="w-[42%] text-center"><div className="mx-auto mb-[1%] h-[clamp(18px,3.6vw,48px)]" /><div className="border-t-2 border-black pt-[2%]"><p className="text-[clamp(7px,1.32vw,18px)] font-bold">Authorised signatory</p><p className="text-[clamp(5px,.9vw,13px)] italic tracking-[.08em]">TechNova</p></div></div>
       </div>
 
-      <div className="absolute bottom-[7.5%] right-[7.5%] z-10 flex w-[25%] flex-col items-center text-center"><img src="/technova-logo.svg" alt="TechNova seal" className="h-[clamp(38px,8.8vw,118px)] w-[clamp(38px,8.8vw,118px)] object-contain" /><div className="mt-[2%] flex items-center gap-1 text-[clamp(5px,.72vw,10px)] text-slate-600"><ShieldCheck className="h-[1.1em] w-[1.1em] text-[#22D3EE]" />{certificate.certificate_number}</div><p className="mt-[1%] text-[clamp(4px,.58vw,8px)] text-slate-400">Issued {issuedDate}</p></div>
+      <div className="absolute bottom-[7.5%] right-[7.5%] z-10 flex w-[25%] flex-col items-center text-center"><img src="/technova-profile.png" alt="TechNova seal" className="h-[clamp(38px,8.8vw,118px)] w-[clamp(38px,8.8vw,118px)] rounded-[18%] object-cover" /><div className="mt-[2%] flex items-center gap-1 text-[clamp(5px,.72vw,10px)] text-slate-600"><ShieldCheck className="h-[1.1em] w-[1.1em] text-[#22D3EE]" />{certificate.certificate_number}</div><p className="mt-[1%] text-[clamp(4px,.58vw,8px)] text-slate-400">Issued {issuedDate}</p></div>
       {revoked && <div className="absolute inset-0 z-30 grid place-items-center bg-white/78"><div className="-rotate-12 border-[clamp(3px,.7vw,9px)] border-red-600 px-[4%] py-[1.5%] text-[clamp(24px,7vw,92px)] font-black uppercase tracking-[.1em] text-red-600">Revoked</div></div>}
     </section>
 

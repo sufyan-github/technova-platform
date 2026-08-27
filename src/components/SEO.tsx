@@ -15,7 +15,7 @@ const SEO = ({ title, description, path, type = "website", image, jsonLd }: SEOP
   const url = `${SITE_URL}${path}`;
   const ogImage =
     image ||
-    "https://technova.example/technova-logo.svg";
+    "https://technova.example/technova-profile.png";
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (

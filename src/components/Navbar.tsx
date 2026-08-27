@@ -46,7 +46,14 @@ const Navbar = () => {
       <div className="mx-auto flex h-[72px] w-full max-w-[1920px] items-center justify-between gap-3 px-3 sm:px-4 min-[1400px]:gap-4 min-[1400px]:px-6">
         <Link to="/" className="group flex min-w-[156px] shrink-0 items-center gap-3 whitespace-nowrap min-[1400px]:min-w-[176px]">
           <div className="relative aspect-square size-10 shrink-0 overflow-hidden rounded-full border border-primary/20 bg-card/80 shadow-[0_0_24px_-8px_hsl(var(--primary)/0.65)] min-[1400px]:size-11">
-            <img src="/technova-logo.svg" alt="TechNova" className="relative z-10 size-full rounded-full object-contain" width={44} height={44} />
+            <img
+              src="/technova-profile.png"
+              alt="TechNova emblem"
+              className="absolute z-10 max-w-none"
+              width={124}
+              height={124}
+              style={{ width: "280%", height: "280%", left: "-99%", top: "-59%" }}
+            />
             <div className="absolute inset-0 bg-primary/20 rounded-full blur-md group-hover:bg-primary/30 transition-colors" />
           </div>
           <span className="whitespace-nowrap font-display text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-primary min-[1400px]:text-[17px]">

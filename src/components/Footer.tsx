@@ -9,9 +9,16 @@ const Footer = () => {
       <div className="container relative py-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="mb-4 font-display text-base font-bold tracking-tight text-primary">
-              TechNova
-            </h3>
+            <Link to="/" aria-label="TechNova home" className="mb-5 inline-block overflow-hidden rounded-2xl border border-primary/15 shadow-[0_0_32px_-14px_hsl(var(--primary)/0.65)] transition-transform hover:-translate-y-0.5">
+              <img
+                src="/technova-profile.png"
+                alt="TechNova — AI, IoT and Robotics"
+                width={144}
+                height={144}
+                loading="lazy"
+                className="size-36 object-cover"
+              />
+            </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Connecting learning, responsible innovation and partnerships for measurable impact across Bangladesh.
             </p>
