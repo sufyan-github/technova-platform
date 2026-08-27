@@ -13,23 +13,20 @@ import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 const Contact = () => {
   const [settings, setSettings] = useState({
     contact: {
-      generalEmail: "ruetiotclub@gmail.com",
-      phone: "+880 1580-352238",
+      generalEmail: "contact@technova.example",
+      phone: "",
     },
     membership: {
-      phone: "+880 1580-352238",
-      paymentNumber: "01580352238",
-      paymentMethods: ["BKASH", "NAGAD"] as Array<"BKASH" | "NAGAD">,
+      phone: "",
+      paymentNumber: "",
+      paymentMethods: [] as Array<"BKASH" | "NAGAD">,
       paymentInstructions:
         "Submit payment evidence together with the membership application.",
     },
     location: {
-      address:
-        "Rajshahi University of Engineering & Technology, Kazla, Rajshahi-6204, Bangladesh",
-      mapEmbedUrl:
-        "https://www.google.com/maps?q=Rajshahi%20University%20of%20Engineering%20%26%20Technology%2C%20Kazla%2C%20Rajshahi%206204%2C%20Bangladesh&output=embed",
-      mapOpenUrl:
-        "https://www.google.com/maps/search/?api=1&query=Rajshahi%20University%20of%20Engineering%20%26%20Technology%2C%20Kazla%2C%20Rajshahi%206204%2C%20Bangladesh",
+      address: "Bangladesh",
+      mapEmbedUrl: "",
+      mapOpenUrl: "",
     },
   });
   const [form, setForm] = useState({
@@ -108,8 +105,8 @@ const Contact = () => {
   return (
     <Layout>
       <SEO
-        title="Contact RUET IoT Club"
-        description="Get in touch with RUET IoT Club via email, phone, or our contact form. Based at RUET, Rajshahi, Bangladesh."
+        title="Contact TechNova"
+        description="Send a secure enquiry to TechNova or view verified public contact details."
         path="/contact"
       />
       <section className="py-20">
@@ -117,7 +114,7 @@ const Contact = () => {
           <SectionHeading
             level={1}
             title="Contact Us"
-            subtitle="Get in touch with RUET IoT Club"
+            subtitle="Get in touch with TechNova"
           />
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -165,12 +162,12 @@ const Contact = () => {
                       <p className="text-sm font-medium text-foreground">
                         Phone
                       </p>
-                      <a
+                      {settings.contact.phone ? <a
                         href={`tel:${settings.contact.phone.replace(/\s/g, "")}`}
                         className="text-sm text-muted-foreground hover:text-primary"
                       >
                         {settings.contact.phone}
-                      </a>
+                      </a> : <p className="text-sm text-muted-foreground">Not configured yet</p>}
                     </div>
                   </div>
                 </div>
@@ -188,10 +185,10 @@ const Contact = () => {
                         Payment & Membership Contact
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        {settings.membership.phone}
+                        {settings.membership.phone || "Not configured yet"}
                       </p>
                       <p className="mt-2 font-mono text-base font-semibold text-foreground">
-                        {settings.membership.paymentNumber}
+                        {settings.membership.paymentNumber || "Not configured yet"}
                       </p>
                       <p className="text-xs font-medium text-primary">
                         {settings.membership.paymentMethods.map((method) => method === "BKASH" ? "bKash" : "Nagad").join(" · ")}

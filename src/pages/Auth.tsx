@@ -17,7 +17,7 @@ const Auth = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [phone, setPhone] = useState("");
-  const [institution, setInstitution] = useState("Rajshahi University of Engineering & Technology");
+  const [institution, setInstitution] = useState("");
   const [department, setDepartment] = useState("");
   const [professionalStatus, setProfessionalStatus] = useState<"STUDENT" | "FACULTY" | "RESEARCHER" | "PROFESSIONAL" | "OTHER">("STUDENT");
   const [consent, setConsent] = useState(false);
@@ -99,7 +99,7 @@ const Auth = () => {
             <div className="text-center mb-8">
               <h1 className="font-display text-2xl font-bold text-gradient">{isLogin ? "Welcome Back" : "Create Account"}</h1>
               <p className="text-sm text-muted-foreground mt-2">
-                {isLogin ? "Sign in to your RUET IoT Club community account" : "Create a community account. Club membership is a separate application."}
+                {isLogin ? "Sign in to your TechNova account" : "Create an account. TechNova membership is a separate application."}
               </p>
             </div>
 
@@ -153,7 +153,7 @@ const Auth = () => {
                 </div>}
                 {!isLogin && <label className="flex items-start gap-3 text-sm text-muted-foreground">
                   <input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1" />
-                  <span>I consent to RUET IoT Club processing this account information for community services and communication.</span>
+                  <span>I consent to TechNova processing this account information for community services and communication.</span>
                 </label>}
                 <div>
                   <label htmlFor="auth-password" className="text-sm font-medium">Password</label>

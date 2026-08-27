@@ -30,7 +30,7 @@ const project = {
   objectives: ["Build a reliable network"],
   features: ["Remote monitoring"],
   outcomes: "Pilot testing is underway.",
-  partners: ["RUET IoT Club"],
+  partners: ["TechNova"],
   projectUrl: null,
   githubUrl: "https://github.com/example/project",
   demoUrl: null,

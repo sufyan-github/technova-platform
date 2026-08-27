@@ -1,19 +1,19 @@
-# RUET IoT Club
+# TechNova
 
-> The official Internet of Things innovation community at Rajshahi University of Engineering & Technology (RUET), Bangladesh — running research, projects, workshops, and courses in IoT, embedded systems, and AI.
+> A Bangladesh-focused organisation connecting technology learning, responsible innovation and partnership.
 
 ## Pages
 
-- [About](/about): Mission, vision, history, and research focus of the club.
+- [About](/about): Mission, operating model, values, and areas of work.
 - [Projects](/projects): Student-built IoT, embedded, and AI projects with status and category filters.
 - [Events](/events): Upcoming and past workshops, hackathons, and seminars with public registration.
 - [Team](/team): Executive board, advisors, and members directory.
-- [Members](/members): Approved club members showcase.
+- [Members](/members): Approved TechNova members showcase.
 - [Alumni](/alumni): Alumni directory and contributions.
-- [Gallery](/gallery): Photos from club activities.
+- [Gallery](/gallery): Photos from TechNova activities.
 - [Blog](/blog): Articles, tutorials, and announcements from members.
 - [Research](/research): Research publications and ongoing work in IoT and AI.
 - [Courses](/courses): Learning Management System with IoT and embedded courses.
 - [Join Us](/join): Membership application and recruitment information.
-- [Contact](/contact): Email, phone, and address for the club.
+- [Contact](/contact): Verified public contact information and a secure enquiry form.
 - [Verify Certificate](/verify): Public verification of issued course certificates.

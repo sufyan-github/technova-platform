@@ -50,10 +50,10 @@ const Members = () => {
 
   return (
     <Layout>
-      <SEO title="Our Members | RUET IoT Club" description="Browse approved members of RUET IoT Club from departments across Rajshahi University of Engineering & Technology." path="/members" />
+      <SEO title="Our Members | TechNova" description="Browse approved public profiles from the TechNova community." path="/members" />
       <section className="py-24">
         <div className="container max-w-6xl">
-          <SectionHeading level={1} title="Our Members" subtitle="Meet the approved members of RUET IoT Club" />
+          <SectionHeading level={1} title="Our Members" subtitle="Meet the approved members of TechNova" />
 
           {/* Filters */}
           <div className="flex flex-col sm:flex-row gap-3 max-w-3xl mx-auto mb-10">

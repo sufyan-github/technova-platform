@@ -40,7 +40,7 @@ const Projects = () => {
   const filtered = filter === "ALL" ? projects : projects.filter((project) => project.projectStatus === filter);
 
   return <Layout>
-    <SEO title="IoT Projects | RUET IoT Club" description="Explore verified Internet of Things, embedded systems, and AI projects developed by RUET IoT Club." path="/projects" />
+    <SEO title="IoT Projects | TechNova" description="Explore verified Internet of Things, embedded systems, and AI projects developed by TechNova." path="/projects" />
     <section className="py-20 sm:py-24">
       <div className="container">
         <SectionHeading level={1} title="Projects" subtitle="Student-led ideas engineered into practical IoT solutions" />
@@ -50,7 +50,7 @@ const Projects = () => {
 
         {loading ? <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3" aria-label="Loading projects">{[1, 2, 3].map((value) => <div key={value} className="overflow-hidden rounded-2xl border border-border bg-card/30"><div className="aspect-[16/9] animate-pulse bg-secondary/60" /><div className="space-y-3 p-6"><div className="h-4 w-24 animate-pulse rounded bg-secondary/60" /><div className="h-6 w-4/5 animate-pulse rounded bg-secondary/60" /><div className="h-4 animate-pulse rounded bg-secondary/60" /><div className="h-4 w-2/3 animate-pulse rounded bg-secondary/60" /></div></div>)}</div>
         : error ? <div role="alert" className="mx-auto max-w-xl rounded-2xl border border-red-400/20 bg-red-400/[0.04] p-8 text-center"><h2 className="font-semibold">Unable to load projects</h2><p className="mt-2 text-sm text-muted-foreground">{error}</p><button type="button" onClick={() => void load()} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"><RefreshCw size={15} />Try Again</button></div>
-        : filtered.length === 0 ? <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card/30 p-8 text-center"><Layers3 className="mx-auto text-primary" size={30} /><h2 className="mt-4 font-semibold">{projects.length ? `No ${filter.toLowerCase()} projects yet` : "Project portfolio is being updated"}</h2><p className="mt-2 text-sm text-muted-foreground">Only reviewed and published RUET IoT Club projects appear here. You can submit a project idea for review today.</p></div>
+        : filtered.length === 0 ? <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card/30 p-8 text-center"><Layers3 className="mx-auto text-primary" size={30} /><h2 className="mt-4 font-semibold">{projects.length ? `No ${filter.toLowerCase()} projects yet` : "Project portfolio is being updated"}</h2><p className="mt-2 text-sm text-muted-foreground">Only reviewed and published TechNova projects appear here. You can submit a project idea for review today.</p></div>
         : <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">{filtered.map((project, index) => <motion.article key={project.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.04 }} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card/45 transition duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_16px_50px_-28px_hsl(var(--primary)/0.65)]">
           <Link to={`/projects/${encodeURIComponent(project.slug)}`} className="block overflow-hidden" aria-label={`View ${project.title}`}>
             <ProjectCardImage project={project} />
@@ -64,7 +64,7 @@ const Projects = () => {
           </div>
         </motion.article>)}</div>}
 
-        <div className="mx-auto mt-14 max-w-3xl rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 to-accent/5 p-8 text-center"><h2 className="font-display text-2xl font-bold">Have a Project Idea?</h2><p className="mx-auto mt-3 max-w-xl text-muted-foreground">Share your idea with RUET IoT Club. Students, researchers, innovators, and external collaborators are welcome.</p><Link to="/projects/submit" className="mt-6 inline-flex rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground">Submit Project Idea</Link></div>
+        <div className="mx-auto mt-14 max-w-3xl rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 to-accent/5 p-8 text-center"><h2 className="font-display text-2xl font-bold">Have a Project Idea?</h2><p className="mx-auto mt-3 max-w-xl text-muted-foreground">Share your idea with TechNova. Students, researchers, innovators, and external collaborators are welcome.</p><Link to="/projects/submit" className="mt-6 inline-flex rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground">Submit Project Idea</Link></div>
       </div>
     </section>
   </Layout>;

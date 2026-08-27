@@ -163,7 +163,7 @@ app.get("/api/v1", (context) =>
   context.json(
     success(
       {
-        service: "RUET IoT Club API",
+        service: "TechNova API",
         version: "v1",
         documentation: "/docs/architecture",
       },

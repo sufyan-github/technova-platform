@@ -125,8 +125,8 @@ export default function Events() {
   return (
     <Layout>
       <SEO
-        title="Events, Workshops & Competitions | RUET IoT Club"
-        description="Discover upcoming and past RUET IoT Club workshops, hackathons, seminars, training programs, and competitions."
+        title="Events, Workshops & Competitions | TechNova"
+        description="Discover upcoming and past TechNova workshops, hackathons, seminars, training programs, and competitions."
         path="/events"
       />
       <section className="py-20">
@@ -134,7 +134,7 @@ export default function Events() {
           <SectionHeading
             level={1}
             title="Events"
-            subtitle="Learn, build, connect, and compete with the RUET IoT community"
+            subtitle="Learn, build, connect, and compete with the TechNova community"
           />
           <div className="mx-auto mb-12 grid max-w-4xl gap-3 rounded-2xl border border-border/60 bg-card/40 p-4 md:grid-cols-[1fr_14rem]">
             <label className="relative">

@@ -32,7 +32,7 @@ const Research = () => {
 
   return (
     <Layout>
-      <SEO title="Research Publications | RUET IoT Club" description="Published and ongoing research papers in IoT, embedded systems, and AI by members of RUET IoT Club." path="/research" />
+      <SEO title="Research Publications | TechNova" description="Published and ongoing research papers in IoT, embedded systems, and AI by members of TechNova." path="/research" />
       <section className="py-24">
         <div className="container max-w-5xl">
           <SectionHeading

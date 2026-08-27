@@ -10,7 +10,7 @@ function loadTurnstile(): Promise<void> {
     script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
     script.async = true;
     script.defer = true;
-    script.dataset.ruetTurnstile = "true";
+    script.dataset.technovaTurnstile = "true";
     script.addEventListener("load", () => resolve(), { once: true });
     script.addEventListener("error", () => reject(new Error("Turnstile failed to load.")), { once: true });
     document.head.append(script);

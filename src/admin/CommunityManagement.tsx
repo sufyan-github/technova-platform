@@ -171,10 +171,10 @@ const eventDefaults = () => {
     currency: "BDT",
     paymentRequired: false,
     paymentMethods: ["BKASH", "NAGAD"],
-    bkashNumber: "01580352238",
+    bkashNumber: "",
     registrationStatus: "CLOSED",
     registrationStatusOverride: null,
-    organizer: "RUET IoT Club",
+    organizer: "TechNova",
     organizerPersonId: null,
     coOrganizers: [],
     coOrganizerIds: [],
@@ -384,7 +384,7 @@ const definitions: Record<CommunityKind, Definition> = {
           {
             key: "bkashNumber",
             label: "bKash payment number",
-            help: "Production default: 01580352238",
+            help: "Required when mobile-wallet payment is enabled.",
           },
         ],
       },
@@ -488,7 +488,7 @@ const definitions: Record<CommunityKind, Definition> = {
       publicPhone: "",
       series: "",
       department: "",
-      university: "Rajshahi University of Engineering & Technology",
+      university: "",
       studentIdPrivate: "",
       graduationYear: null,
       personType: "GENERAL_MEMBER",
@@ -542,7 +542,7 @@ const definitions: Record<CommunityKind, Definition> = {
         ],
       },
       {
-        title: "3. Club role and term",
+        title: "3. TechNova role and term",
         fields: [
           {
             key: "personType",
@@ -709,14 +709,14 @@ const definitions: Record<CommunityKind, Definition> = {
     nameKey: "title",
     subtitleKey: "opportunityType",
     description:
-      "Publish scholarships, internships, calls, competitions, grants, jobs, and RUET IoT Club opportunities.",
+      "Publish scholarships, internships, calls, competitions, grants, jobs, and TechNova opportunities.",
     defaults: {
       slug: "",
       title: "",
       shortDescription: "",
       fullDescription: "",
       category: "General",
-      organization: "RUET IoT Club",
+      organization: "TechNova",
       opportunityType: "Other",
       featured: false,
       applicationOpensAt: null,
@@ -733,7 +733,7 @@ const definitions: Record<CommunityKind, Definition> = {
       otherEligibility: "",
       applicationMode: "EXTERNAL",
       applicationUrl: "",
-      contactEmail: "ruetiotclub@gmail.com",
+      contactEmail: "contact@technova.example",
       contactPhone: "",
       requiredDocuments: [],
       coverImageUrl: "",
@@ -993,9 +993,8 @@ export default function CommunityManagement({
     if (kind === "events") {
       payload.timezone ||= "Asia/Dhaka";
       payload.country ||= "Bangladesh";
-      payload.organizer ||= "RUET IoT Club";
+      payload.organizer ||= "TechNova";
       payload.currency ||= "BDT";
-      payload.bkashNumber ||= "01580352238";
       if (
         !Array.isArray(payload.paymentMethods) ||
         payload.paymentMethods.length === 0

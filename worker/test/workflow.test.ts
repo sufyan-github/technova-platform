@@ -121,7 +121,7 @@ describe.sequential("Phase 5 payment and approval workflows", () => {
       expected_amount_minor: 30000,
       currency: "BDT",
       payment_methods_json: '["BKASH","NAGAD"]',
-      payment_number: "01580352238",
+      payment_number: "01700000000",
       payment_method: "BKASH",
       payer_phone: "01712345678",
       transaction_reference: "TXN-PHASE5-0001",
@@ -195,12 +195,12 @@ describe.sequential("Phase 5 payment and approval workflows", () => {
     const issued = await env.DB.prepare(
       "SELECT membership_number, status FROM memberships WHERE application_id = ?",
     ).bind(applicationId).first<{ membership_number: string; status: string }>();
-    expect(issued).toEqual({ membership_number: "RUET-IOT-22-001", status: "ACTIVE" });
+    expect(issued).toEqual({ membership_number: "TechNova-IOT-22-001", status: "ACTIVE" });
     expect(await env.DB.prepare("SELECT next_value FROM membership_sequence_counters WHERE batch = '22'").first<number>("next_value")).toBe(2);
     expect(await env.DB.prepare("SELECT COUNT(*) AS count FROM memberships WHERE application_id = ?").bind(applicationId).first<number>("count")).toBe(1);
 
     await expect(
-      env.DB.prepare("UPDATE memberships SET membership_number = 'RUET-IOT-22-999' WHERE application_id = ?").bind(applicationId).run(),
+      env.DB.prepare("UPDATE memberships SET membership_number = 'TechNova-IOT-22-999' WHERE application_id = ?").bind(applicationId).run(),
     ).rejects.toThrow(/identity fields are immutable/iu);
     await expect(
       env.DB.prepare("DELETE FROM payment_verification_decisions WHERE payment_id = ?").bind(paymentId).run(),
@@ -278,7 +278,7 @@ describe.sequential("Phase 5 payment and approval workflows", () => {
     const volunteerNumber = await env.DB.prepare(
       "SELECT volunteer_number FROM volunteers WHERE id = ?",
     ).bind(approved.body.data!.volunteerId).first<string>("volunteer_number");
-    expect(volunteerNumber).toMatch(/^RUET-IOT-CV-\d{2}-001$/u);
+    expect(volunteerNumber).toMatch(/^TechNova-IOT-CV-\d{2}-001$/u);
     expect(await env.DB.prepare("SELECT COUNT(*) AS count FROM memberships WHERE user_id = ?").bind(applicant.id).first<number>("count")).toBe(0);
   });
 
@@ -325,7 +325,7 @@ describe.sequential("Phase 5 payment and approval workflows", () => {
       "SELECT membership_number FROM memberships WHERE batch = '23' ORDER BY membership_number",
     ).all<{ membership_number: string }>();
     expect(identities.results.map((row) => row.membership_number)).toEqual([
-      "RUET-IOT-23-001", "RUET-IOT-23-002",
+      "TechNova-IOT-23-001", "TechNova-IOT-23-002",
     ]);
     expect(await env.DB.prepare("SELECT next_value FROM membership_sequence_counters WHERE batch = '23'").first<number>("next_value"))
       .toBe(3);

@@ -38,7 +38,7 @@ const HeroCarousel = () => {
           src: storedUrl ? getOptimizedImageUrl(storedUrl, { width: 960, height: 600 }) : null,
           label,
           description,
-          alt: typeof slide.image_alt === "string" && slide.image_alt.trim() ? slide.image_alt.trim() : label || "RUET IoT Club innovation activity",
+          alt: typeof slide.image_alt === "string" && slide.image_alt.trim() ? slide.image_alt.trim() : label || "TechNova innovation activity",
         };
       }) : [];
       setSlides(nextSlides);
@@ -84,7 +84,7 @@ const HeroCarousel = () => {
     id: "managed-hero-fallback",
     src: null,
     label: "Build. Connect. Innovate.",
-    description: "RUET IoT Club brings students together around connected systems, embedded engineering, and responsible innovation.",
+    description: "TechNova brings students together around connected systems, embedded engineering, and responsible innovation.",
     alt: "",
   };
   const displaySlides = slides.length > 0 ? slides : [fallbackSlide];
@@ -122,7 +122,7 @@ const HeroCarousel = () => {
             ) : (
               <div className="circuit-pattern flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-card via-background to-technology-blue/[0.12] px-8 text-center">
                 <span className="rounded-2xl border border-primary/20 bg-primary/[0.08] p-4 text-primary shadow-[0_0_45px_-18px_hsl(var(--primary))]"><Cpu size={34} /></span>
-                <p className="mt-5 font-display text-lg font-semibold text-foreground">{slide.label || "RUET IoT Club"}</p>
+                <p className="mt-5 font-display text-lg font-semibold text-foreground">{slide.label || "TechNova"}</p>
                 <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">{slide.description || "A published Hero image has not been configured yet."}</p>
               </div>
             )}

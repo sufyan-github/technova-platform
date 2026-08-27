@@ -50,7 +50,7 @@ export default function Opportunities() {
   return (
     <Layout>
       <SEO
-        title="Opportunities | RUET IoT Club"
+        title="Opportunities | TechNova"
         description="Explore scholarships, internships, fellowships, competitions, training, research opportunities, grants, and calls for applications."
         path="/opportunities"
       />

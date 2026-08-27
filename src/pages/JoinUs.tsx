@@ -326,7 +326,7 @@ export default function JoinUs() {
   if (loading) return <Layout><section className="py-24"><div className="container">Loading account...</div></section></Layout>;
 
   if (!user) {
-    return <Layout><SEO title="Join RUET IoT Club" description="Apply for club membership or the community volunteer program." path="/join" /><section className="py-24"><div className="container max-w-xl rounded-xl glass p-8 text-center"><Users className="mx-auto text-primary" size={42} /><h1 className="mt-4 text-2xl font-bold">Sign in before applying</h1><p className="mt-3 text-muted-foreground">A verified account protects your application history and status.</p><Link to="/auth" className="mt-6 inline-block rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground">Sign in or create an account</Link></div></section></Layout>;
+    return <Layout><SEO title="Join TechNova" description="Apply for TechNova membership or the community volunteer programme." path="/join" /><section className="py-24"><div className="container max-w-xl rounded-xl glass p-8 text-center"><Users className="mx-auto text-primary" size={42} /><h1 className="mt-4 text-2xl font-bold">Sign in before applying</h1><p className="mt-3 text-muted-foreground">A verified account protects your application history and status.</p><Link to="/auth" className="mt-6 inline-block rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground">Sign in or create an account</Link></div></section></Layout>;
   }
 
   if (submitted) {
@@ -335,12 +335,12 @@ export default function JoinUs() {
 
   return (
     <Layout>
-      <SEO title="Join RUET IoT Club" description="Apply securely for RUET IoT Club membership or community volunteering." path="/join" />
+      <SEO title="Join TechNova" description="Apply securely for TechNova membership or community volunteering." path="/join" />
       <section className="py-20">
         <div className="container">
-          <SectionHeading level={1} title="Join the RUET IoT community" subtitle="Choose a path, save a private draft, and submit when your information is complete." />
+          <SectionHeading level={1} title="Join the TechNova community" subtitle="Choose a path, save a private draft, and submit when your information is complete." />
           <div className="mx-auto mb-8 grid max-w-2xl grid-cols-2 rounded-xl border border-border bg-secondary/50 p-1">
-            <button type="button" onClick={() => setMode("membership")} className={`rounded-lg px-4 py-3 text-sm font-semibold ${mode === "membership" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>Club membership</button>
+            <button type="button" onClick={() => setMode("membership")} className={`rounded-lg px-4 py-3 text-sm font-semibold ${mode === "membership" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>TechNova membership</button>
             <button type="button" onClick={() => setMode("volunteer")} className={`rounded-lg px-4 py-3 text-sm font-semibold ${mode === "volunteer" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>Community volunteer</button>
           </div>
 

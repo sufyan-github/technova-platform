@@ -81,8 +81,8 @@ const VerifyCertificate = () => {
   return (
     <Layout>
       <SEO
-        title="Verify Certificate | RUET IoT Club"
-        description="Verify the authenticity of certificates issued by RUET IoT Club for completed courses and events."
+        title="Verify Certificate | TechNova"
+        description="Verify the authenticity of certificates issued by TechNova for completed courses and events."
         path="/verify"
       />
       <section className="py-20">
@@ -143,7 +143,7 @@ const VerifyCertificate = () => {
                   <CheckCircle size={14} className="text-muted-foreground" />
                   <span className="text-muted-foreground">Issued by:</span>
                   <span className="text-foreground font-medium">
-                    {result.issuing_organization || "RUET IoT Club"}
+                    {result.issuing_organization || "TechNova"}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">

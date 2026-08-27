@@ -207,7 +207,7 @@ export default function DashboardOverview({
     <div className="space-y-6">
       <AdminPageHeader
         title="Dashboard"
-        description="See what needs attention, what changed recently, and the current state of RUET IoT Club operations."
+        description="See what needs attention, what changed recently, and the current state of TechNova operations."
       />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {visibleMetrics.map((metric) => (

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">TechNova node network</title>
+  <desc id="desc">An abstract network connecting learning, innovation and partnership nodes.</desc>
+  <rect width="1600" height="900" fill="#0A1424"/>
+  <g fill="none" stroke="#22D3EE" stroke-width="3" opacity=".38">
+    <path d="M80 690L280 510 470 620 690 340 900 470 1110 230 1320 390 1530 180"/>
+    <path d="M120 190L340 310 560 170 770 330 980 160 1210 520 1480 610"/>
+    <path d="M280 510L340 310M470 620L770 330M690 340L560 170M900 470L980 160M1110 230L1210 520M1320 390L1480 610"/>
+  </g>
+  <g fill="#22D3EE">
+    <circle cx="80" cy="690" r="10"/><circle cx="280" cy="510" r="16"/><circle cx="470" cy="620" r="12"/><circle cx="690" cy="340" r="18"/><circle cx="900" cy="470" r="11"/><circle cx="1110" cy="230" r="17"/><circle cx="1320" cy="390" r="12"/><circle cx="1530" cy="180" r="9"/>
+    <circle cx="120" cy="190" r="9"/><circle cx="340" cy="310" r="13"/><circle cx="560" cy="170" r="10"/><circle cx="770" cy="330" r="15"/><circle cx="980" cy="160" r="12"/><circle cx="1210" cy="520" r="16"/><circle cx="1480" cy="610" r="10"/>
+  </g>
+  <g fill="#FBBF24">
+    <circle cx="690" cy="340" r="8"/><circle cx="1110" cy="230" r="7"/><circle cx="1210" cy="520" r="7"/>
+  </g>
+</svg>

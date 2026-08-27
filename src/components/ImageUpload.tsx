@@ -31,14 +31,14 @@ const ImageUpload = ({ currentUrl, onUpload, folder }: ImageUploadProps) => {
     const ext = file.name.split(".").pop();
     const path = `${folder}/${Date.now()}.${ext}`;
 
-    const { error } = await cloudflareData.storage.from("club-images").upload(path, file);
+    const { error } = await cloudflareData.storage.from("technova-media").upload(path, file);
     if (error) {
       toast.error("Upload failed: " + error.message);
       setUploading(false);
       return;
     }
 
-    const { data: urlData } = cloudflareData.storage.from("club-images").getPublicUrl(path);
+    const { data: urlData } = await cloudflareData.storage.from("technova-media").getPublicUrl(path);
     setPreview(urlData.publicUrl);
     onUpload(urlData.publicUrl);
     setUploading(false);

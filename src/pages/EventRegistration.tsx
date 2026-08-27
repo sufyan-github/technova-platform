@@ -189,7 +189,7 @@ const EventRegistration = () => {
                     {["BKASH", "NAGAD"].includes(form.payment_method) && (
                       <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 text-sm text-muted-foreground mb-3">
                         <p>Send ৳{event.registration_fee} to <strong className="text-foreground">
-                          {event.payment_number || "01580352238"} ({form.payment_method === "NAGAD" ? "Nagad" : "bKash"} Personal)
+                          {event.payment_number || "Payment number not configured"} ({form.payment_method === "NAGAD" ? "Nagad" : "bKash"})
                         </strong></p>
                         <p className="mt-1 text-xs">Use "Send Money" option and note the Transaction ID.</p>
                       </div>

@@ -25,8 +25,8 @@ const PaymentSlip = ({ type, title, name, email, amount, paymentMethod, transact
       <html><head><title>Payment Slip - ${title}</title>
       <style>
         body { font-family: Arial, sans-serif; padding: 40px; max-width: 600px; margin: 0 auto; color: #1a1a2e; }
-        .header { text-align: center; border-bottom: 2px solid #6366f1; padding-bottom: 16px; margin-bottom: 24px; }
-        .header h1 { font-size: 20px; color: #6366f1; margin: 0 0 4px; }
+        .header { text-align: center; border-bottom: 2px solid #22D3EE; padding-bottom: 16px; margin-bottom: 24px; }
+        .header h1 { font-size: 20px; color: #0A1424; margin: 0 0 4px; }
         .header p { font-size: 12px; color: #666; margin: 0; }
         .status { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin: 12px 0; }
         .status.confirmed { background: #dcfce7; color: #166534; }
@@ -39,7 +39,7 @@ const PaymentSlip = ({ type, title, name, email, amount, paymentMethod, transact
         @media print { body { padding: 20px; } }
       </style></head><body>
       <div class="header">
-        <h1>RUET IoT Club</h1>
+        <h1>TechNova</h1>
         <p>Payment ${status === "unpaid" ? "Voucher (Unpaid)" : status === "pending" ? "Receipt (Pending Verification)" : "Receipt (Confirmed)"}</p>
       </div>
       <div style="text-align:center">
@@ -56,7 +56,7 @@ const PaymentSlip = ({ type, title, name, email, amount, paymentMethod, transact
       ${registrationId ? `<div class="row"><span class="label">Ref ID</span><span class="value">${registrationId.slice(0, 8).toUpperCase()}</span></div>` : ""}
       <div class="footer">
         <p>This is a computer-generated document. No signature required.</p>
-        <p>RUET IoT Club — Rajshahi University of Engineering & Technology</p>
+        <p>TechNova — Learning · Innovation · Partnership</p>
       </div>
       </body></html>
     `);

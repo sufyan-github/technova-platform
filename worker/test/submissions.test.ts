@@ -35,7 +35,7 @@ beforeAll(async () => { await applyD1Migrations(env.DB, (env as Env & { TEST_MIG
 
 describe("professional submission workflows", () => {
   it("stores contact messages and queues authority and submitter emails", async () => {
-    const created = await request<{ referenceCode: string; status: string }>("/submissions/contact", { method: "POST", body: { submitter: { name: "Contact Visitor", email: "visitor@example.com" }, subject: "Industry workshop enquiry", message: "Please send details about arranging an industry workshop at RUET.", website: "", turnstileToken: "test-turnstile-pass" } });
+    const created = await request<{ referenceCode: string; status: string }>("/submissions/contact", { method: "POST", body: { submitter: { name: "Contact Visitor", email: "visitor@example.com" }, subject: "Industry workshop enquiry", message: "Please send details about arranging an industry workshop at TechNova.", website: "", turnstileToken: "test-turnstile-pass" } });
     expect(created.response.status).toBe(201);
     expect(created.body.data?.status).toBe("SUBMITTED");
     expect(await env.DB.prepare("SELECT COUNT(*) AS count FROM contact_messages").first<number>("count")).toBe(1);
@@ -44,7 +44,7 @@ describe("professional submission workflows", () => {
 
   it("holds guest projects for email verification, then admits them to review", async () => {
     const created = await request<{ id: string; referenceCode: string; trackingToken: string; status: string }>("/submissions/projects", { method: "POST", body: {
-      submitter: { name: "Project Visitor", email: "project@example.com", phone: null, institution: "RUET", department: "CSE" },
+      submitter: { name: "Project Visitor", email: "project@example.com", phone: null, institution: "TechNova", department: "CSE" },
       title: "Flood monitoring sensor network", summary: "A low-cost LoRa sensor network for reliable regional flood monitoring and early warning.", category: "IoT", proposedStatus: "PLANNED", proposedDuration: "6 months",
       problemStatement: "Existing water-level monitoring lacks dense, reliable and continuously connected local sensing.", proposedSolution: "Deploy solar-powered LoRa sensing nodes and a resilient dashboard for authorities.", objectives: "Build, field-test, and document a reliable prototype network.", expectedOutcomes: "A tested prototype, open documentation, and field evaluation report.", targetBeneficiaries: "Local communities", innovation: "Offline-first alert delivery",
       technologies: { iot: ["LoRaWAN"], hardware: ["ESP32"], sensors: ["Ultrasonic"], microcontrollers: ["ESP32"], software: ["TypeScript"], aiMl: [], communications: ["LoRa"], cloudPlatforms: ["Cloudflare"] },
@@ -61,21 +61,21 @@ describe("professional submission workflows", () => {
 
   it("keeps alumni private until a super administrator verifies and publishes the profile", async () => {
     const email = "alumni@example.com"; const password = "secure alumni passphrase 2026";
-    expect((await request("/auth/register", { method: "POST", body: { email, password, displayName: "Verified Alumna", institution: "RUET", department: "CSE", professionalStatus: "PROFESSIONAL", consent: true, turnstileToken: "test-turnstile-pass" } })).response.status).toBe(201);
+    expect((await request("/auth/register", { method: "POST", body: { email, password, displayName: "Verified Alumna", institution: "TechNova", department: "CSE", professionalStatus: "PROFESSIONAL", consent: true, turnstileToken: "test-turnstile-pass" } })).response.status).toBe(201);
     const userId = await env.DB.prepare("SELECT id FROM users WHERE primary_email_normalized = ?").bind(email).first<string>("id");
     expect((await request("/auth/verify-email", { method: "POST", body: { token: await emailToken("VERIFY_EMAIL", userId!) } })).response.status).toBe(200);
     const login = await request<{ csrfToken: string }>("/auth/login", { method: "POST", body: { email, password } });
     const cookie = login.response.headers.get("Set-Cookie")!.split(";")[0];
-    const created = await request<{ id: string }>("/submissions/alumni", { method: "POST", cookie, csrf: login.body.data!.csrfToken, body: { submitter: { name: "Verified Alumna", email, phone: null, institution: "RUET", department: "CSE" }, studentId: "123", batch: "20", graduationYear: 2025, formerClubPosition: "Research Lead", executiveYear: "2024", membershipYear: "2022", linkedin: null, github: null, portfolio: null, professional: { organization: "Example Labs", designation: "Engineer", industry: "Technology", country: "Bangladesh", city: "Rajshahi", website: null }, clubJourney: { yearJoined: "2021", role: "Researcher", majorContributions: "Led documented sensor-network research and mentored junior members.", memorableActivities: null }, publicDisplayConsent: true, website: "", turnstileToken: "test-turnstile-pass" } });
+    const created = await request<{ id: string }>("/submissions/alumni", { method: "POST", cookie, csrf: login.body.data!.csrfToken, body: { submitter: { name: "Verified Alumna", email, phone: null, institution: "TechNova", department: "CSE" }, studentId: "123", batch: "20", graduationYear: 2025, formerClubPosition: "Research Lead", executiveYear: "2024", membershipYear: "2022", linkedin: null, github: null, portfolio: null, professional: { organization: "Example Labs", designation: "Engineer", industry: "Technology", country: "Bangladesh", city: "Rajshahi", website: null }, clubJourney: { yearJoined: "2021", role: "Researcher", majorContributions: "Led documented sensor-network research and mentored junior members.", memorableActivities: null }, publicDisplayConsent: true, website: "", turnstileToken: "test-turnstile-pass" } });
     expect(created.response.status).toBe(201);
     expect((await request<unknown[]>("/alumni")).body.data).toHaveLength(0);
 
     const temporary = "temporary super admin password 2026";
-    expect((await request("/internal/provision-fixed-super-admins", { method: "POST", bootstrap: env.BOOTSTRAP_ADMIN_SECRET, body: { accounts: [{ email: "ruetiotclub@gmail.com", displayName: "RUET IoT Club", password: temporary }, { email: "abusufyan.cse20@gmail.com", displayName: "Md Abu Sufyan", password: "second temporary super password 2026" }], reason: "Test alumni moderation" } })).response.status).toBe(201);
-    const adminLogin = await request<{ csrfToken: string }>("/auth/login", { method: "POST", body: { email: "ruetiotclub@gmail.com", password: temporary } });
+    expect((await request("/internal/provision-fixed-super-admins", { method: "POST", bootstrap: env.BOOTSTRAP_ADMIN_SECRET, body: { accounts: [{ email: "platform-owner@test.invalid", displayName: "TechNova", password: temporary }, { email: "operations-owner@test.invalid", displayName: "Operations Owner", password: "second temporary super password 2026" }], reason: "Test alumni moderation" } })).response.status).toBe(201);
+    const adminLogin = await request<{ csrfToken: string }>("/auth/login", { method: "POST", body: { email: "platform-owner@test.invalid", password: temporary } });
     const adminCookie = adminLogin.response.headers.get("Set-Cookie")!.split(";")[0]; const adminCsrf = adminLogin.body.data!.csrfToken;
     expect((await request("/auth/change-password", { method: "POST", cookie: adminCookie, csrf: adminCsrf, body: { currentPassword: temporary, newPassword: "private super admin password 2026" } })).response.status).toBe(200);
-    for (const [status, reason] of [["UNDER_REVIEW", "Identity review started"], ["APPROVED", "RUET history verified"], ["PUBLISHED", "Consent confirmed and profile approved"]] as const) {
+    for (const [status, reason] of [["UNDER_REVIEW", "Identity review started"], ["APPROVED", "TechNova history verified"], ["PUBLISHED", "Consent confirmed and profile approved"]] as const) {
       const updated = await request(`/admin/submissions/${created.body.data!.id}`, { method: "PATCH", cookie: adminCookie, csrf: adminCsrf, body: { status, publicResponse: `Profile ${status.toLowerCase()}.`, reason } });
       expect(updated.response.status).toBe(200);
     }

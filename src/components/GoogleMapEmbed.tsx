@@ -59,7 +59,7 @@ export default function GoogleMapEmbed({
               <div className="absolute inset-0 grid place-items-center bg-card text-center text-sm text-muted-foreground">
                 <span>
                   <MapPin className="mx-auto mb-2 text-primary" size={24} />
-                  Loading verified RUET location…
+                  Loading verified TechNova location…
                 </span>
               </div>
             )}
@@ -71,7 +71,7 @@ export default function GoogleMapEmbed({
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="RUET IoT Club location at Rajshahi University of Engineering & Technology"
+              title="TechNova location"
               onLoad={() => setLoaded(true)}
               className="absolute inset-0 h-full w-full"
             />

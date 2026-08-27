@@ -93,7 +93,7 @@ export default function BlogPost() {
       </Layout>
     );
   const canonicalPath = `/blog/${post.slug}`;
-  const absoluteUrl = `https://ruetiotclub.org${canonicalPath}`;
+  const absoluteUrl = `https://technova.example${canonicalPath}`;
   const description = post.seoDescription || post.excerpt;
   const image = post.socialImageUrl || post.featuredImageUrl || undefined;
   const share = async () => {
@@ -109,7 +109,7 @@ export default function BlogPost() {
   return (
     <Layout>
       <SEO
-        title={post.seoTitle || `${post.title} | RUET IoT Club Blog`}
+        title={post.seoTitle || `${post.title} | TechNova Blog`}
         description={description}
         path={canonicalPath}
         type="article"
@@ -123,10 +123,10 @@ export default function BlogPost() {
           author: { "@type": "Person", name: post.authorName },
           publisher: {
             "@type": "Organization",
-            name: "RUET IoT Club",
+            name: "TechNova",
             logo: {
               "@type": "ImageObject",
-              url: "https://ruetiotclub.org/club-logo.png",
+              url: "https://technova.example/technova-logo.svg",
             },
           },
           articleSection: post.category,

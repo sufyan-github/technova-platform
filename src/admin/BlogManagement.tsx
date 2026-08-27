@@ -83,7 +83,7 @@ const emptyEditor = (): EditorState => ({
   featuredImageUrl: null,
   featuredImageAlt: "",
   contentHtml: "<p></p>",
-  authorName: "RUET IoT Club",
+  authorName: "TechNova",
   category: "General",
   tags: [],
   publicationDate: null,

@@ -530,7 +530,7 @@ workflowRoutes.post(
               (id, application_id, user_id, membership_type_id, membership_number, batch,
                issue_date, start_date, end_date, status)
              SELECT ?, ma.id, ma.user_id, ma.membership_type_id,
-                    'RUET-IOT-' || ma.batch || '-' || printf('%03d', msc.next_value), ma.batch,
+                    'TechNova-IOT-' || ma.batch || '-' || printf('%03d', msc.next_value), ma.batch,
                     date('now'), date('now'), date('now', '+' || mt.term_months || ' months'), 'ACTIVE'
              FROM membership_applications ma
              JOIN membership_types mt ON mt.id = ma.membership_type_id
@@ -600,7 +600,7 @@ workflowRoutes.post(
               (id, application_id, user_id, volunteer_program_id, volunteer_number, issue_year,
                issue_date, start_date, end_date, status)
              SELECT ?, va.id, va.user_id, va.volunteer_program_id,
-                    'RUET-IOT-CV-' || substr(CAST(vsc.issue_year AS TEXT), 3, 2) || '-' || printf('%03d', vsc.next_value),
+                    'TechNova-IOT-CV-' || substr(CAST(vsc.issue_year AS TEXT), 3, 2) || '-' || printf('%03d', vsc.next_value),
                     vsc.issue_year, date('now'), date('now'), date('now', '+' || vp.term_months || ' months'), 'ACTIVE'
              FROM volunteer_applications va
              JOIN volunteer_programs vp ON vp.id = va.volunteer_program_id
