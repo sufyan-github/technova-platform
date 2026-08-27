@@ -280,7 +280,7 @@ export function FinanceManagement({
     );
     const anchor = document.createElement("a");
     anchor.href = URL.createObjectURL(blob);
-    anchor.download = `ruet-iot-finance-${new Date().toISOString().slice(0, 10)}.csv`;
+    anchor.download = `technova-iot-finance-${new Date().toISOString().slice(0, 10)}.csv`;
     anchor.click();
     URL.revokeObjectURL(anchor.href);
   };
@@ -288,7 +288,7 @@ export function FinanceManagement({
     <div className="space-y-6">
       <AdminPageHeader
         title="Finance"
-        description="Track income and expenses, verify payments, link transactions to club programs, and retain a complete audit trail."
+        description="Track income and expenses, verify payments, link transactions to TechNova programmes, and retain a complete audit trail."
         actions={
           <div className="flex gap-2">
             {tab === "ledger" && transactions.length > 0 && (

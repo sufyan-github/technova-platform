@@ -37,7 +37,7 @@ const Courses = () => {
 
   return (
     <Layout>
-      <SEO title="IoT Courses & Learning | RUET IoT Club" description="Enroll in free and paid IoT, embedded systems, and AI courses offered through the RUET IoT Club learning platform." path="/courses" />
+      <SEO title="IoT Courses & Learning | TechNova" description="Enroll in free and paid IoT, embedded systems, and AI courses offered through the TechNova learning platform." path="/courses" />
       <section className="py-24">
         <div className="container max-w-6xl">
           <SectionHeading

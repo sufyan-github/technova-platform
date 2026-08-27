@@ -8,7 +8,7 @@ healthRoutes.get("/health", (context) =>
   context.json(
     success(
       {
-        service: "ruet-iot-club-platform",
+        service: "technova-platform",
         status: "ok",
         environment: context.env.ENVIRONMENT,
         timestamp: new Date().toISOString(),

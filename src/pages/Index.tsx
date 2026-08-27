@@ -11,7 +11,6 @@ import { cloudflareData } from "@/integrations/cloudflare/client";
 import { apiRequest } from "@/lib/api";
 import type { ProjectRecord } from "@/lib/projects";
 import { projectStatusLabel } from "@/lib/projects";
-import heroBg from "@/assets/hero-bg.webp";
 
 const Index = () => {
   const [featuredProjects, setFeaturedProjects] = useState<ProjectRecord[]>([]);
@@ -100,14 +99,14 @@ const Index = () => {
   return (
     <Layout>
       <SEO
-        title="RUET IoT Club — IoT Innovation & Research at RUET"
-        description="The official Internet of Things community at Rajshahi University of Engineering & Technology. Projects, research, workshops, courses, and hackathons in IoT, embedded systems, and AI."
+        title="TechNova — Learning, Innovation and Partnership"
+        description="TechNova connects technology learning, responsible innovation and partnerships for measurable impact across Bangladesh."
         path="/"
       />
       {/* Hero Section */}
       <section className="relative flex min-h-[82vh] items-center overflow-hidden py-16 lg:py-24">
         <div className="absolute inset-0">
-          <img src={heroBg} alt="" className="h-full w-full object-cover opacity-[0.16] saturate-75" width={1440} height={810} loading="eager" fetchPriority="high" />
+          <img src="/technova-network.svg" alt="" className="h-full w-full object-cover opacity-35" width={1600} height={900} loading="eager" fetchPriority="high" />
           <div className="absolute inset-0 bg-gradient-to-b from-background/45 via-background/80 to-background" />
           <div className="absolute -left-48 top-1/4 size-[34rem] rounded-full bg-primary/[0.065] blur-3xl" />
           <div className="absolute -right-48 top-1/3 size-[38rem] rounded-full bg-technology-blue/[0.075] blur-3xl" />
@@ -121,21 +120,21 @@ const Index = () => {
             >
               <div className="mb-6 flex items-center gap-2">
                 <Wifi className="text-primary" size={20} />
-                <span className="tech-label">RAJSHAHI UNIVERSITY OF ENGINEERING & TECHNOLOGY</span>
+                <span className="tech-label">LEARNING · INNOVATION · PARTNERSHIP</span>
               </div>
               <h1 className="mb-6 font-display text-4xl font-bold leading-[1.04] tracking-tight md:text-6xl lg:text-7xl">
-                <span className="text-foreground">RUET</span>{" "}
-                <span className="text-gradient glow-text">IoT Club</span>
+                <span className="text-foreground">TechNova</span>{" "}
+                <span className="text-gradient glow-text">Bangladesh</span>
                 <span className="block text-base md:text-xl font-medium tracking-normal text-muted-foreground mt-3">
-                  Innovating through IoT, Embedded Systems & AI Research
+                  Building capability. Creating solutions. Measuring impact.
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-4 leading-relaxed">
-                Innovating the future through Internet of Things. Building smart solutions, fostering research, and empowering the next generation of IoT engineers.
+                We help learners and institutions turn practical technology skills into responsible solutions for real needs.
               </p>
               <div className="flex items-center gap-2 mb-8 text-sm text-muted-foreground">
                 <FlaskConical size={16} className="text-accent" />
-                <span>We conduct and operate <strong className="text-foreground">research-based</strong> work in IoT, AI & embedded systems.</span>
+                <span>One organisation with a <strong className="text-foreground">Learning Wing</strong>, an <strong className="text-foreground">Innovation Wing</strong> and a shared partnership spine.</span>
               </div>
               <div className="flex flex-wrap gap-4">
                 <HomeMembershipLink
@@ -190,18 +189,18 @@ const Index = () => {
       {/* About Preview */}
       <section className="py-20">
         <div className="container">
-          <SectionHeading title="About Us" subtitle="Pioneering IoT innovation at RUET since 2020" />
+          <SectionHeading title="How TechNova Works" subtitle="Two delivery wings connected by one partnership spine" />
           <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="tech-surface-hover rounded-2xl p-6 glass">
               <h3 className="font-display text-sm font-bold tracking-wider text-primary mb-3">Our Mission</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Build an IoT innovation ecosystem, promote research and hands-on learning, and encourage student-led project development.
+                Expand practical technology capability, turn real needs into responsible solutions and report outcomes transparently.
               </p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="tech-surface-hover rounded-2xl p-6 glass">
               <h3 className="font-display text-sm font-bold tracking-wider text-accent mb-3">Our Vision</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Become the leading IoT innovation hub among universities in Bangladesh, producing industry-ready engineers.
+                Build a trusted national platform where learning creates capability and capability creates useful innovation.
               </p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="tech-surface-hover rounded-2xl p-6 glass">
@@ -209,7 +208,7 @@ const Index = () => {
                 <FlaskConical size={14} className="inline mr-1" /> Research Focus
               </h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                We conduct research in IoT, embedded systems, AI integration, and smart solutions for real-world problems in Bangladesh.
+                We explore IoT, embedded systems, AI and interdisciplinary technology when they can address real needs in Bangladesh.
               </p>
             </motion.div>
           </div>
@@ -288,12 +287,12 @@ const Index = () => {
 
       <section className="py-20">
         <div className="container">
-          <SectionHeading title="Get Involved" subtitle="Build, research, and collaborate with RUET IoT Club" />
+          <SectionHeading title="Get Involved" subtitle="Build, research, and collaborate with TechNova" />
           <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <HomeMembershipLink className="group rounded-xl glass p-6 transition-colors hover:border-primary/40">
               {(state) => <>
                 <Users className="text-primary" size={26} />
-                <h3 className="mt-4 font-semibold group-hover:text-primary">{state === "authenticated" ? "Continue Membership Application" : "Become a Club Member"}</h3>
+                <h3 className="mt-4 font-semibold group-hover:text-primary">{state === "authenticated" ? "Continue Membership Application" : "Become a TechNova Member"}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{state === "authenticated" ? "Open your application, continue a draft, or review its current status." : "Create an account and begin the verified membership application."}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary">{state === "authenticated" ? "Continue" : "Get started"} <ArrowRight size={13} /></span>
               </>}
@@ -312,7 +311,7 @@ const Index = () => {
         <div className="container text-center">
           <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="max-w-lg mx-auto">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-gradient mb-4">Ready to Innovate?</h2>
-            <p className="text-muted-foreground mb-6">Join RUET IoT Club and be part of Bangladesh's leading IoT community.</p>
+            <p className="text-muted-foreground mb-6">Join TechNova to learn, build and collaborate on technology that creates measurable value.</p>
             <HomeMembershipLink className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors glow-border">
               {(state) => <>{state === "authenticated" ? "Open Membership Application" : "Become a Member"} <ArrowRight size={18} /></>}
             </HomeMembershipLink>

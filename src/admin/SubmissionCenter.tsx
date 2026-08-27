@@ -37,7 +37,7 @@ const titles: Partial<Record<AdminSection, [string, string]>> = {
   ],
   alumni: [
     "Alumni Applications",
-    "Verify RUET history, professional details, consent, and public profile readiness.",
+    "Verify TechNova history, professional details, consent, and public profile readiness.",
   ],
   partners: [
     "Partners & Collaboration",

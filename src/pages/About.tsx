@@ -23,17 +23,17 @@ const workAreas = [
 const About = () => {
   return (
     <Layout>
-      <SEO title="About RUET IoT Club — IoT Innovation at RUET" description="Learn about RUET IoT Club's mission, vision, and research focus on Internet of Things, embedded systems, and AI at RUET." path="/about" />
+      <SEO title="About TechNova" description="Learn how TechNova connects learning, responsible innovation and partnerships across Bangladesh." path="/about" />
       <section className="py-20">
         <div className="container">
-          <SectionHeading level={1} title="About RUET IoT Club" subtitle="Pioneering IoT innovation since 2020" />
+          <SectionHeading level={1} title="About TechNova" subtitle="Learning and innovation, connected by partnership" />
 
           <div className="max-w-3xl mx-auto space-y-6 text-muted-foreground leading-relaxed mb-16">
             <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
-              RUET IoT Club is a student-driven organization at Rajshahi University of Engineering & Technology dedicated to exploring and advancing the Internet of Things. The community brings together learners from different disciplines to turn technical curiosity into responsible, documented, real-world work.
+              TechNova is a Bangladesh-focused technology organisation with two connected wings: Learning builds practical capability, while Innovation turns that capability into products, research and solutions.
             </motion.p>
             <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
-              Our members work on real-world IoT projects, participate in national and international competitions, and contribute to open-source initiatives. We bridge the gap between academic knowledge and industry applications.
+              Partnership, events and policy form one shared spine. This model connects students, trainers, institutions, researchers, communities, industry and government around accountable outcomes.
             </motion.p>
           </div>
 
@@ -47,10 +47,10 @@ const About = () => {
               <Target className="text-primary mb-4" size={32} />
               <h3 className="font-display text-lg font-bold tracking-wider text-primary mb-3">Mission</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>• Build an IoT innovation ecosystem at RUET</li>
-                <li>• Promote research and hands-on learning</li>
-                <li>• Encourage student-led project development</li>
-                <li>• Foster industry-academia collaboration</li>
+                <li>• Expand access to practical technology learning</li>
+                <li>• Turn real needs into responsible engineering work</li>
+                <li>• Connect institutions with mentors and delivery partners</li>
+                <li>• Measure outcomes transparently</li>
               </ul>
             </motion.div>
             <motion.div
@@ -63,7 +63,7 @@ const About = () => {
               <Eye className="text-accent mb-4" size={32} />
               <h3 className="font-display text-lg font-bold tracking-wider text-accent mb-3">Vision</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Become the leading IoT innovation hub among universities in Bangladesh, producing industry-ready engineers and contributing to groundbreaking research in smart systems, embedded computing, and connected devices.
+                Build a trusted national platform where learning creates capability, capability creates innovation and partnership carries proven solutions to more communities.
               </p>
             </motion.div>
           </div>

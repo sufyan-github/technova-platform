@@ -107,7 +107,7 @@ export default function OpportunityDetail() {
   return (
     <Layout>
       <SEO
-        title={item.seoTitle || `${item.title} | RUET IoT Club`}
+        title={item.seoTitle || `${item.title} | TechNova`}
         description={item.metaDescription || item.shortDescription}
         path={`/opportunities/${item.slug}`}
         image={item.ogImageUrl || item.coverImageUrl || undefined}

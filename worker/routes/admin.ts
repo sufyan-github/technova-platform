@@ -8,6 +8,7 @@ import {
 import { normalizeEmail, parseJson } from "../auth/validation";
 import { hashPassword, timingSafeEqualStrings } from "../auth/crypto";
 import { createAuditStatement } from "../db/audit";
+import { configuredFixedSuperAdminEmails } from "../config/fixed-super-admins";
 import {
   executeIdempotentCommand,
   getIdempotentReplay,
@@ -1212,6 +1213,19 @@ adminRoutes.post("/internal/provision-fixed-super-admins", async (context) => {
   }
 
   const input = await parseJson(context, provisionFixedSuperAdminsSchema);
+  const configuredEmails = configuredFixedSuperAdminEmails(
+    context.env.FIXED_SUPER_ADMIN_EMAILS,
+  );
+  const submittedEmails = input.accounts
+    .map((account) => normalizeEmail(account.email))
+    .sort();
+  if (submittedEmails.some((email, index) => email !== [...configuredEmails].sort()[index])) {
+    throw new AppError({
+      code: "FIXED_SUPER_ADMIN_NOT_ALLOWLISTED",
+      message: "The submitted accounts do not match the configured fixed super administrator allowlist.",
+      status: 422,
+    });
+  }
   const existing = await context.env.DB.prepare(
     "SELECT COUNT(*) AS count FROM users WHERE is_fixed_super_admin = 1",
   ).first<number>("count");
@@ -1233,7 +1247,14 @@ adminRoutes.post("/internal/provision-fixed-super-admins", async (context) => {
       assignmentId: crypto.randomUUID(),
     })),
   );
-  const statements: D1PreparedStatement[] = [];
+  const statements: D1PreparedStatement[] = [
+    context.env.DB.prepare("DELETE FROM fixed_super_admin_allowlist"),
+    ...configuredEmails.map((email) =>
+      context.env.DB.prepare(
+        "INSERT INTO fixed_super_admin_allowlist (email) VALUES (?)",
+      ).bind(email),
+    ),
+  ];
   for (const account of accounts) {
     statements.push(
       context.env.DB.prepare(

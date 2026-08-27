@@ -43,7 +43,7 @@ const ProjectDetail = () => {
   const seoDescription = project.shortDescription.slice(0, 160);
 
   return <Layout>
-    <SEO title={`${project.title} | RUET IoT Club`} description={seoDescription} path={`/projects/${project.slug}`} image={project.coverImage ? `https://ruetiotclub.org${project.coverImage.url}` : undefined} type="article" jsonLd={{ "@context": "https://schema.org", "@type": "CreativeWork", name: project.title, description: project.shortDescription, url: `https://ruetiotclub.org/projects/${project.slug}`, ...(project.coverImage ? { image: `https://ruetiotclub.org${project.coverImage.url}` } : {}) }} />
+    <SEO title={`${project.title} | TechNova`} description={seoDescription} path={`/projects/${project.slug}`} image={project.coverImage ? `https://technova.example${project.coverImage.url}` : undefined} type="article" jsonLd={{ "@context": "https://schema.org", "@type": "CreativeWork", name: project.title, description: project.shortDescription, url: `https://technova.example/projects/${project.slug}`, ...(project.coverImage ? { image: `https://technova.example${project.coverImage.url}` } : {}) }} />
     <main className="pb-24 pt-12 sm:pt-16">
       <div className="container max-w-6xl">
         <Link to="/projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"><ArrowLeft size={16} />Back to Projects</Link>

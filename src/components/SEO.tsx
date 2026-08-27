@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const SITE_URL = "https://ruetiotclub.org";
+const SITE_URL = "https://technova.example";
 
 interface SEOProps {
   title: string;
@@ -15,7 +15,7 @@ const SEO = ({ title, description, path, type = "website", image, jsonLd }: SEOP
   const url = `${SITE_URL}${path}`;
   const ogImage =
     image ||
-    "https://ruetiotclub.org/club-logo.png";
+    "https://technova.example/technova-profile.png";
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (

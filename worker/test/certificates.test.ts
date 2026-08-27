@@ -21,7 +21,7 @@ describe("certificate approval records", () => {
     const response = await exports.default.fetch("https://test.invalid/api/v1/certificates/RIOT-2026-000001");
     const body = await response.json<any>();
     expect(response.status).toBe(200);
-    expect(body.data).toMatchObject({ certificateNumber: "RIOT-2026-000001", student: "Mst. Tabassum Hafsa", course: "Practical Internet of Things", issuingOrganization: "RUET IoT Club", status: "ISSUED" });
+    expect(body.data).toMatchObject({ certificateNumber: "RIOT-2026-000001", student: "Mst. Tabassum Hafsa", course: "Practical Internet of Things", issuingOrganization: "TechNova", status: "ISSUED" });
     expect(body.data).not.toHaveProperty("email");
     expect(body.data).not.toHaveProperty("userId");
     expect(body.data).not.toHaveProperty("enrollmentId");

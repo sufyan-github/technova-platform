@@ -32,7 +32,7 @@ const emptySettings: WebsiteSettings = {
   contact: { generalEmail: "", phone: "" },
   membership: {
     phone: "",
-    paymentNumber: "01580352238",
+    paymentNumber: "",
     paymentMethods: ["BKASH", "NAGAD"],
     paymentInstructions: "",
   },
@@ -96,7 +96,7 @@ export function SettingsManagement({
     <div className="space-y-6">
       <AdminPageHeader
         title="Settings"
-        description="Manage the public contact, membership payment guidance, and verified RUET location served directly from D1."
+        description="Manage the public contact, membership payment guidance, and verified TechNova location served directly from D1."
       />
       {loading ? (
         <LoadingState label="Loading website settings…" />
@@ -402,7 +402,7 @@ export function AuditLogManagement() {
     );
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `ruet-iot-audit-${new Date().toISOString().slice(0, 10)}.csv`;
+    anchor.download = `technova-iot-audit-${new Date().toISOString().slice(0, 10)}.csv`;
     anchor.click();
     URL.revokeObjectURL(url);
   };

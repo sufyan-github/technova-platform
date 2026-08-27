@@ -37,8 +37,8 @@ const ForgotPassword = () => {
   return (
     <Layout>
       <SEO
-        title="Reset Password | RUET IoT Club"
-        description="Request a secure RUET IoT Club account password reset link."
+        title="Reset Password | TechNova"
+        description="Request a secure TechNova account password reset link."
         path="/forgot-password"
       />
       <section className="py-20">

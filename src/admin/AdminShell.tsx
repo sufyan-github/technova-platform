@@ -291,14 +291,19 @@ export default function AdminShell({
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center gap-3 border-b border-[hsl(var(--admin-border))] px-4">
-        <img
-          src="/club-logo.png"
-          alt="RUET IoT Club"
-          className="size-9 rounded-full border border-primary/20 bg-card object-contain shadow-[0_0_20px_-8px_hsl(var(--primary)/0.65)]"
-        />
+        <div className="relative size-9 shrink-0 overflow-hidden rounded-full border border-primary/20 bg-card shadow-[0_0_20px_-8px_hsl(var(--primary)/0.65)]">
+          <img
+            src="/technova-profile.png"
+            alt="TechNova emblem"
+            className="absolute max-w-none"
+            width={101}
+            height={101}
+            style={{ width: "280%", height: "280%", left: "-99%", top: "-59%" }}
+          />
+        </div>
         {!collapsed && (
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">RUET IoT Club</p>
+            <p className="truncate text-sm font-semibold">TechNova</p>
             <p className="text-[11px] text-muted-foreground">
               Management Platform
             </p>
@@ -501,7 +506,7 @@ export default function AdminShell({
             )}
           </button>
           <a
-            href="mailto:ruetiotclub@gmail.com"
+            href="mailto:contact@technova.example"
             aria-label="Contact support"
             className="hidden rounded-xl p-2 text-muted-foreground hover:bg-primary/[0.06] hover:text-foreground md:block"
           >

@@ -76,8 +76,8 @@ export default function Blog() {
   return (
     <Layout>
       <SEO
-        title="Blog — Articles & Tutorials | RUET IoT Club"
-        description="Read articles, tutorials, and project showcases on IoT, embedded systems, robotics, and machine learning by RUET IoT Club."
+        title="Blog — Articles & Tutorials | TechNova"
+        description="Read articles, tutorials, and project showcases on IoT, embedded systems, robotics, and machine learning by TechNova."
         path="/blog"
       />
       <section className="py-20 md:py-24">
@@ -92,8 +92,8 @@ export default function Blog() {
                 Blog
               </motion.h1>
               <p className="mt-3 max-w-xl text-lg text-muted-foreground">
-                Ideas, practical guides, project stories, and club updates from
-                the RUET IoT community.
+                Ideas, practical guides, project stories, and organisation updates from
+                the TechNova community.
               </p>
             </div>
             {user && (

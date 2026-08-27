@@ -6,7 +6,7 @@ describe("research and learning platform",()=>{
  it("serves only published normalized research with real statistics",async()=>{const now="2026-08-22T12:00:00.000Z";await env.DB.batch([
   env.DB.prepare("INSERT INTO research_works(id,title,slug,abstract,research_status,workflow_status,publish_date) VALUES('11111111-1111-4111-8111-111111111111','Smart Agriculture IoT','smart-agriculture-iot','Reviewed abstract','PUBLISHED','PUBLISHED',?)").bind(now),
   env.DB.prepare("INSERT INTO research_works(id,title,slug,research_status,workflow_status) VALUES('22222222-2222-4222-8222-222222222222','Private Draft','private-draft','ONGOING','DRAFT')"),
-  env.DB.prepare("INSERT INTO researchers(id,name,role,institution) VALUES('33333333-3333-4333-8333-333333333333','RUET Researcher','Lead','RUET')"),
+  env.DB.prepare("INSERT INTO researchers(id,name,role,institution) VALUES('33333333-3333-4333-8333-333333333333','TechNova Researcher','Lead','TechNova')"),
   env.DB.prepare("INSERT INTO research_authors(research_id,researcher_id,author_order) VALUES('11111111-1111-4111-8111-111111111111','33333333-3333-4333-8333-333333333333',0)"),
  ]);const response=await exports.default.fetch("https://test.invalid/api/v1/research");const body=await response.json<any>();expect(response.status).toBe(200);expect(body.data.items).toHaveLength(1);expect(body.data.stats).toMatchObject({total:1,published:1,researchers:1});expect(JSON.stringify(body)).not.toContain("Private Draft")});
  it("returns published modules, lessons, and mixed lesson content",async()=>{const now="2026-08-22T12:00:00.000Z";await env.DB.batch([
