@@ -80,3 +80,4 @@ Validated on 2026-08-28:
 - Remote probes passed for the homepage, representative SPA routes, API metadata, health, Turso readiness, projects, blogs, public settings, robots, and sitemap.
 - Convex rejected an unauthenticated projection, accepted an authenticated projection, and deduplicated the repeated source event.
 - A synthetic Turso outbox event was delivered through the deployed Worker to Convex with zero retry attempts and no recorded error.
+- The two documented fixed staging super administrators were provisioned through the one-time bootstrap endpoint, authenticated successfully, logged out after verification, and require a password change on first use.
