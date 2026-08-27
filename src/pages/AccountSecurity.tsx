@@ -102,7 +102,7 @@ export default function AccountSecurity() {
 
   return (
     <Layout><section className="py-20"><div className="container max-w-3xl space-y-6">
-      <div><h1 className="font-display text-3xl font-bold text-gradient">Account & security</h1><p className="text-muted-foreground mt-2">Community account for {user.email}. Club membership is managed separately.</p></div>
+      <div><h1 className="font-display text-3xl font-bold text-gradient">Account & security</h1><p className="text-muted-foreground mt-2">TechNova account for {user.email}. Membership is managed separately.</p></div>
 
       {user.mustChangePassword && <section className="rounded-xl border border-amber-400/40 bg-amber-400/10 p-6"><h2 className="font-semibold text-lg">Password change required</h2><p className="text-sm text-muted-foreground mt-2">This account is using its temporary administrator password. Set a private password before using the administration workspace.</p></section>}
 

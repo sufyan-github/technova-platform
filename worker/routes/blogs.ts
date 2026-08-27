@@ -11,7 +11,7 @@ import { success } from "../lib/api-envelope";
 import { AppError } from "../lib/app-error";
 import { sanitizeBlogHtml } from "../lib/sanitize-blog-html";
 import { requirePermission } from "../middleware/authorization";
-import type { AppEnvironment } from "../types";
+import type { AppEnvironment, RuntimeBindings } from "../types";
 
 export const blogRoutes = new Hono<AppEnvironment>();
 
@@ -102,7 +102,7 @@ function throwValidation(details: Record<string, string[]>) {
 function managedMediaKey(value: string | null | undefined) {
   if (!value) return null;
   try {
-    const pathname = new URL(value, "https://ruetiotclub.org").pathname;
+    const pathname = new URL(value, "https://technova.example").pathname;
     const prefix = "/api/v1/media/files/";
     if (!pathname.startsWith(prefix)) return null;
     return decodeURIComponent(pathname.slice(prefix.length));
@@ -112,7 +112,7 @@ function managedMediaKey(value: string | null | undefined) {
 }
 
 async function verifiedHeroImage(
-  env: Env,
+  env: RuntimeBindings,
   value: string | null | undefined,
 ) {
   if (!value) return null;
@@ -177,7 +177,7 @@ function apiBlog(row: BlogRow) {
     featuredImageUrl: data.featuredImageUrl ?? data.cover_image ?? null,
     featuredImageAlt: data.featuredImageAlt ?? data.title ?? "",
     contentHtml,
-    authorName: String(data.authorName ?? data.author_name ?? "RUET IoT Club"),
+    authorName: String(data.authorName ?? data.author_name ?? "TechNova"),
     authorId: data.authorId ?? data.author_id ?? null,
     category: String(data.category ?? "General"),
     tags: Array.isArray(data.tags) ? data.tags : [],
@@ -670,7 +670,7 @@ blogRoutes.delete(
         reason: input.reason,
       }),
     ]);
-    if ((result[0]?.meta.changes ?? 0) !== 1)
+    if ((result[0]?.meta.changes ?? 0) < 1)
       throw new AppError({
         code: "BLOG_NOT_FOUND",
         message: "Blog post not found.",

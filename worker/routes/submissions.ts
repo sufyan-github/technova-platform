@@ -19,7 +19,7 @@ import {
   submissionVerificationEmail,
 } from "../services/email";
 import { enforceTurnstile } from "../services/turnstile";
-import type { AppEnvironment } from "../types";
+import type { AppEnvironment, RuntimeBindings } from "../types";
 import {
   alumniSubmissionSchema,
   collaborationSubmissionSchema,
@@ -331,16 +331,16 @@ function authorityRecipients(env: Env, type: SubmissionType): string[] {
           ? env.RESEARCH_EMAIL
           : type === "COLLABORATION"
             ? env.COLLABORATION_EMAIL
-            : env.SUPER_ADMIN_EMAIL;
+            : env.ADMIN_NOTIFICATION_EMAIL;
   return [
     ...new Set(
-      type === "CONTACT" ? [primary] : [primary, env.SUPER_ADMIN_EMAIL],
+      type === "CONTACT" ? [primary] : [primary, env.ADMIN_NOTIFICATION_EMAIL],
     ),
   ].filter(Boolean);
 }
 
 async function authorityEmailStatements(
-  env: Env,
+  env: RuntimeBindings,
   submission: SubmissionRow,
 ): Promise<D1PreparedStatement[]> {
   const payload = authoritySubmissionEmail({
@@ -449,7 +449,7 @@ function canonicalAlumni(input: AlumniSubmission): CanonicalSubmission {
     submitter,
     title: `${submitter.name} — Alumni application`,
     summary:
-      `${submitter.department ?? "RUET"}, batch ${batch}, graduation ${graduationYear}. ${clubJourney.majorContributions}`.slice(
+      `${submitter.department ?? "TechNova"}, batch ${batch}, graduation ${graduationYear}. ${clubJourney.majorContributions}`.slice(
         0,
         2000,
       ),

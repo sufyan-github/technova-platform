@@ -49,7 +49,7 @@ const input = {
   featuredImageAlt: null,
   contentHtml:
     "<h2>Threat model</h2><p>Validate every message before it reaches the application.</p><script>alert('xss')</script><img src='https://example.com/a.png' onerror='alert(1)'>",
-  authorName: "RUET IoT Club",
+  authorName: "TechNova",
   category: "IoT",
   tags: ["ESP32", "security"],
   publicationDate: null,
@@ -169,7 +169,7 @@ describe.sequential("blog management", () => {
     const id = crypto.randomUUID();
     const completeInput = {
       ...input,
-      featuredImageUrl: `https://ruetiotclub.org${heroUrl}`,
+      featuredImageUrl: `https://technova.org${heroUrl}`,
       publicationDate: "2026-08-22T06:10:00.000Z",
       seoTitle: "IoT",
       seoDescription: "Leading the future via IoT",

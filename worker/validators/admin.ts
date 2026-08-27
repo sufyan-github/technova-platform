@@ -9,21 +9,19 @@ export const bootstrapAdminSchema = z.object({
   reason,
 });
 
-const fixedAdminEmail = z.enum(["ruetiotclub@gmail.com", "abusufyan.cse20@gmail.com"]);
-
 export const provisionFixedSuperAdminsSchema = z.object({
   accounts: z.array(z.object({
-    email: fixedAdminEmail,
+    email: z.string().trim().email().max(254),
     displayName: z.string().trim().min(2).max(100),
     password: z.string().min(12).max(128),
-  })).length(2).superRefine((accounts, context) => {
-    const emails = new Set(accounts.map((account) => account.email));
+  }).strict()).length(2).superRefine((accounts, context) => {
+    const emails = new Set(accounts.map((account) => account.email.toLowerCase()));
     if (emails.size !== 2) {
-      context.addIssue({ code: z.ZodIssueCode.custom, message: "Both fixed administrator emails are required." });
+      context.addIssue({ code: z.ZodIssueCode.custom, message: "Two distinct fixed administrator emails are required." });
     }
   }),
   reason,
-});
+}).strict();
 
 export const createRoleSchema = z.object({
   key: roleKey,

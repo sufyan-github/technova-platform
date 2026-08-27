@@ -59,7 +59,7 @@ function actionEmail(options: { title: string; greeting: string; explanation: st
 
 export function verificationEmail(siteUrl: string, displayName: string, token: string): EmailPayload {
   return actionEmail({
-    title: "Verify your RUET IoT Club account",
+    title: "Verify your TechNova account",
     greeting: `Hello ${displayName},`,
     explanation: "Confirm your email address before signing in. This link expires in 24 hours.",
     actionUrl: `${siteUrl}/verify-email?token=${encodeURIComponent(token)}`,
@@ -69,7 +69,7 @@ export function verificationEmail(siteUrl: string, displayName: string, token: s
 
 export function passwordResetEmail(siteUrl: string, displayName: string, token: string): EmailPayload {
   return actionEmail({
-    title: "Reset your RUET IoT Club password",
+    title: "Reset your TechNova password",
     greeting: `Hello ${displayName},`,
     explanation: "Use this secure link to choose a new password. This link expires in one hour.",
     actionUrl: `${siteUrl}/reset-password?token=${encodeURIComponent(token)}`,
@@ -89,9 +89,9 @@ export function emailChangeEmail(siteUrl: string, displayName: string, token: st
 
 export function accountDeletionEmail(displayName: string): EmailPayload {
   return {
-    subject: "RUET IoT Club account deletion request received",
-    html: `<main style="font-family:system-ui,sans-serif;max-width:560px;margin:auto;color:#14213d"><h1>Deletion request received</h1><p>Hello ${escapeHtml(displayName)},</p><p>Your account deletion request has been recorded for review. Your account has been signed out on every device.</p><p>If you did not make this request, contact the club administrators immediately.</p></main>`,
-    text: `Deletion request received\n\nHello ${displayName},\n\nYour account deletion request has been recorded for review. Your account has been signed out on every device.\n\nIf you did not make this request, contact the club administrators immediately.`,
+    subject: "TechNova account deletion request received",
+    html: `<main style="font-family:system-ui,sans-serif;max-width:560px;margin:auto;color:#14213d"><h1>Deletion request received</h1><p>Hello ${escapeHtml(displayName)},</p><p>Your account deletion request has been recorded for review. Your account has been signed out on every device.</p><p>If you did not make this request, contact the TechNova administrators immediately.</p></main>`,
+    text: `Deletion request received\n\nHello ${displayName},\n\nYour account deletion request has been recorded for review. Your account has been signed out on every device.\n\nIf you did not make this request, contact the TechNova administrators immediately.`,
   };
 }
 
@@ -105,7 +105,7 @@ export function submissionVerificationEmail(options: {
   return actionEmail({
     title: `Verify your ${options.submissionType.toLowerCase()} submission email`,
     greeting: `Hello ${options.submitterName},`,
-    explanation: `Confirm your email to place submission ${options.referenceCode} into the RUET IoT Club review queue. This link expires in 24 hours.`,
+    explanation: `Confirm your email to place submission ${options.referenceCode} into the TechNova review queue. This link expires in 24 hours.`,
     actionUrl: `${options.siteUrl}/verify-submission?token=${encodeURIComponent(options.token)}`,
     action: "Verify submission email",
   });
@@ -118,7 +118,7 @@ export function opportunityApplicationVerificationEmail(options: {
   token: string;
 }): EmailPayload {
   return actionEmail({
-    title: "Verify your RUET IoT Club opportunity application",
+    title: "Verify your TechNova opportunity application",
     greeting: `Hello ${options.applicantName},`,
     explanation: `Confirm your email to place application ${options.referenceCode} into the review queue. This link expires when it is used.`,
     actionUrl: `${options.siteUrl}/verify-opportunity-application?token=${encodeURIComponent(options.token)}`,
@@ -145,7 +145,7 @@ export function submissionReceiptEmail(options: {
     ? "Verify your email using the separate verification message before review begins."
     : "The submission is now in the review queue.";
   return {
-    subject: `Your ${options.submissionType} submission has been received — RUET IoT Club`,
+    subject: `Your ${options.submissionType} submission has been received — TechNova`,
     html: `<main style="font-family:system-ui,sans-serif;max-width:600px;margin:auto;color:#14213d"><h1>Submission received</h1><p>Hello ${safeName},</p><p>We received your ${safeType} submission.</p><dl><dt><strong>Reference</strong></dt><dd>${safeReference}</dd><dt><strong>Title</strong></dt><dd>${safeTitle}</dd></dl><p>${escapeHtml(nextStep)}</p><p><a href="${safeTrackingUrl}" style="display:inline-block;padding:12px 18px;background:#0f766e;color:#fff;text-decoration:none;border-radius:8px">Track submission</a></p><p style="font-size:13px;color:#64748b">Keep the reference and tracking link private.</p></main>`,
     text: `Submission received\n\nHello ${options.submitterName},\n\nReference: ${options.referenceCode}\nTitle: ${options.title}\n\n${nextStep}\n\nTrack submission: ${trackingUrl}\n\nKeep the reference and tracking link private.`,
   };
@@ -165,8 +165,8 @@ export function authoritySubmissionEmail(options: {
   const adminUrl = `${options.siteUrl}/admin?submission=${encodeURIComponent(options.submissionId)}`;
   return {
     subject: `New ${options.submissionType} submission — ${options.title}`,
-    html: `<main style="font-family:system-ui,sans-serif;max-width:640px;margin:auto;color:#14213d"><h1>New ${escapeHtml(options.submissionType.toLowerCase())} submission</h1><dl><dt><strong>Reference</strong></dt><dd>${escapeHtml(options.referenceCode)}</dd><dt><strong>Submitter</strong></dt><dd>${escapeHtml(options.submitterName)} (${escapeHtml(options.submitterEmail)})</dd><dt><strong>Title</strong></dt><dd>${escapeHtml(options.title)}</dd><dt><strong>Summary</strong></dt><dd>${escapeHtml(options.summary)}</dd><dt><strong>Submitted</strong></dt><dd>${escapeHtml(options.submittedAt)}</dd><dt><strong>Source</strong></dt><dd>RUET IoT Club website</dd></dl><p><a href="${escapeHtml(adminUrl)}" style="display:inline-block;padding:12px 18px;background:#0f766e;color:#fff;text-decoration:none;border-radius:8px">Open in administration</a></p></main>`,
-    text: `New ${options.submissionType} submission\n\nReference: ${options.referenceCode}\nSubmitter: ${options.submitterName} (${options.submitterEmail})\nTitle: ${options.title}\nSummary: ${options.summary}\nSubmitted: ${options.submittedAt}\nSource: RUET IoT Club website\n\nOpen: ${adminUrl}`,
+    html: `<main style="font-family:system-ui,sans-serif;max-width:640px;margin:auto;color:#14213d"><h1>New ${escapeHtml(options.submissionType.toLowerCase())} submission</h1><dl><dt><strong>Reference</strong></dt><dd>${escapeHtml(options.referenceCode)}</dd><dt><strong>Submitter</strong></dt><dd>${escapeHtml(options.submitterName)} (${escapeHtml(options.submitterEmail)})</dd><dt><strong>Title</strong></dt><dd>${escapeHtml(options.title)}</dd><dt><strong>Summary</strong></dt><dd>${escapeHtml(options.summary)}</dd><dt><strong>Submitted</strong></dt><dd>${escapeHtml(options.submittedAt)}</dd><dt><strong>Source</strong></dt><dd>TechNova website</dd></dl><p><a href="${escapeHtml(adminUrl)}" style="display:inline-block;padding:12px 18px;background:#0f766e;color:#fff;text-decoration:none;border-radius:8px">Open in administration</a></p></main>`,
+    text: `New ${options.submissionType} submission\n\nReference: ${options.referenceCode}\nSubmitter: ${options.submitterName} (${options.submitterEmail})\nTitle: ${options.title}\nSummary: ${options.summary}\nSubmitted: ${options.submittedAt}\nSource: TechNova website\n\nOpen: ${adminUrl}`,
   };
 }
 
@@ -225,7 +225,7 @@ export function insertEmailStatement(db: D1Database, record: EmailQueueRecord): 
     );
 }
 
-export async function dispatchPendingEmails(env: Env): Promise<void> {
+export async function dispatchPendingEmails(env: Env & { DB: D1Database }): Promise<void> {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM auth_rate_limits WHERE expires_at < ?").bind(Date.now()),
     env.DB.prepare("DELETE FROM command_idempotency WHERE expires_at < ?").bind(new Date().toISOString()),
@@ -257,7 +257,7 @@ export async function dispatchPendingEmails(env: Env): Promise<void> {
       const payload = await decryptJson<EmailPayload>(row.encrypted_payload, row.payload_iv, env.SESSION_SECRET);
       const result = await env.EMAIL.send({
         to: row.recipient_email,
-        from: { email: env.EMAIL_FROM, name: "RUET IoT Club" },
+        from: { email: env.EMAIL_FROM, name: "TechNova" },
         subject: payload.subject,
         html: payload.html,
         text: payload.text,

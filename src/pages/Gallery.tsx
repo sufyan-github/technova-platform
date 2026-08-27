@@ -22,7 +22,7 @@ const Gallery = () => {
 
   return (
     <Layout>
-      <SEO title="Photo Gallery | RUET IoT Club" description="Photos from RUET IoT Club workshops, projects, hackathons, and community events at RUET." path="/gallery" />
+      <SEO title="Photo Gallery | TechNova" description="Photos from TechNova workshops, projects, hackathons, and community events at TechNova." path="/gallery" />
       <section className="py-20">
         <div className="container">
           <SectionHeading level={1} title="Gallery" subtitle="Moments from our journey" />

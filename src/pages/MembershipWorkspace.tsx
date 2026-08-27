@@ -173,13 +173,13 @@ export default function MembershipWorkspace() {
 
   return (
     <Layout>
-      <SEO title="Membership and Volunteer Workspace" description="View RUET IoT Club application and lifecycle history." path="/dashboard/membership" />
+      <SEO title="Membership and Volunteer Workspace" description="View TechNova application and lifecycle history." path="/dashboard/membership" />
       <section className="py-20"><div className="container space-y-8">
         <header><h1 className="font-display text-3xl font-bold text-gradient">Membership workspace</h1><p className="mt-2 text-muted-foreground">Applications, identity records, renewals, and closure requests remain separate from your account and preserve their history.</p></header>
 
         <div className="grid gap-6 lg:grid-cols-2">
           <section className="rounded-xl glass p-6 space-y-5">
-            <div className="flex items-center gap-3"><IdCard className="text-primary" /><div><h2 className="text-xl font-semibold">Club membership</h2><p className="text-xs text-muted-foreground">Identity namespace: RUET-IOT-batch-sequence</p></div></div>
+            <div className="flex items-center gap-3"><IdCard className="text-primary" /><div><h2 className="text-xl font-semibold">TechNova membership</h2><p className="text-xs text-muted-foreground">Identity namespace: TechNova-IOT-batch-sequence</p></div></div>
             {currentMembership ? <div className="rounded-lg border border-border p-4"><div className="flex items-center justify-between gap-3"><strong>{currentMembership.membershipNumber}</strong><StatusBadge status={currentMembership.status} /></div><p className="mt-2 text-sm text-muted-foreground">{currentMembership.membershipTypeName} · {currentMembership.startDate} to {currentMembership.endDate}</p><div className="mt-4 flex flex-wrap gap-3"><button disabled={busy || !["EXPIRING_SOON", "EXPIRED"].includes(currentMembership.status)} onClick={() => void requestRenewal("membership")} className="rounded-lg border border-primary px-3 py-2 text-sm text-primary disabled:opacity-40">Request renewal</button><button disabled={busy || ["RENEWAL_PENDING", "CLOSURE_REQUESTED"].includes(currentMembership.status)} onClick={() => void requestClosure("membership")} className="rounded-lg border border-destructive/50 px-3 py-2 text-sm text-destructive disabled:opacity-40">Request closure</button></div></div> : <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">No issued membership yet. An application does not become a membership until authorized approval and server-side identity allocation.</p>}
             {paymentApplication && paymentRequest && <PaymentRequestForm
               request={paymentRequest}
@@ -199,7 +199,7 @@ export default function MembershipWorkspace() {
           </section>
 
           <section className="rounded-xl glass p-6 space-y-5">
-            <div className="flex items-center gap-3"><UserRoundCheck className="text-primary" /><div><h2 className="text-xl font-semibold">Community volunteer</h2><p className="text-xs text-muted-foreground">Separate identity namespace: RUET-IOT-CV-year-sequence</p></div></div>
+            <div className="flex items-center gap-3"><UserRoundCheck className="text-primary" /><div><h2 className="text-xl font-semibold">Community volunteer</h2><p className="text-xs text-muted-foreground">Separate identity namespace: TechNova-IOT-CV-year-sequence</p></div></div>
             {currentVolunteer ? <div className="rounded-lg border border-border p-4"><div className="flex items-center justify-between gap-3"><strong>{currentVolunteer.volunteerNumber}</strong><StatusBadge status={currentVolunteer.status} /></div><p className="mt-2 text-sm text-muted-foreground">{currentVolunteer.volunteerProgramName} · {currentVolunteer.startDate} to {currentVolunteer.endDate}</p><div className="mt-4 flex flex-wrap gap-3"><button disabled={busy || !["EXPIRING_SOON", "EXPIRED"].includes(currentVolunteer.status)} onClick={() => void requestRenewal("volunteers")} className="rounded-lg border border-primary px-3 py-2 text-sm text-primary disabled:opacity-40">Request renewal</button><button disabled={busy || ["RENEWAL_PENDING", "CLOSURE_REQUESTED"].includes(currentVolunteer.status)} onClick={() => void requestClosure("volunteers")} className="rounded-lg border border-destructive/50 px-3 py-2 text-sm text-destructive disabled:opacity-40">Request closure</button></div></div> : <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">No issued volunteer identity yet. Volunteer identity counters never share the member sequence.</p>}
             <History title="Applications" records={volunteer?.applications ?? []} />
             <History title="Renewals" records={volunteer?.renewals ?? []} />
@@ -283,7 +283,7 @@ export function PaymentRequestForm({
         </div>
       </div>
       <p className="rounded-lg border border-amber-500/25 bg-amber-500/[0.07] p-3 text-xs leading-5 text-amber-100">
-        {request.paymentInstructions} Never share your PIN or verification code. The club verifies only the transaction ID and payment details.
+        {request.paymentInstructions} Never share your PIN or verification code. TechNova verifies only the transaction ID and payment details.
       </p>
       <fieldset>
         <legend className="text-sm font-medium">Payment method</legend>

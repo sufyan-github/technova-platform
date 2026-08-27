@@ -18,7 +18,7 @@ const baseDraft: Record<string, unknown> = {
   paymentRequired: false,
   maxParticipants: 50,
   paymentMethods: ["BKASH", "NAGAD"],
-  organizer: "RUET IoT Club",
+  organizer: "TechNova",
   certificateAvailable: false,
   workflowStatus: "DRAFT",
   galleryImages: [],

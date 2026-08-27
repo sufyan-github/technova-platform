@@ -78,7 +78,7 @@ const projectInput = {
   objectives: ["Measure air quality"],
   features: ["Distributed sensing"],
   outcomes: "An operational pilot is being evaluated.",
-  partners: ["RUET IoT Club"],
+  partners: ["TechNova"],
   projectUrl: "https://example.com/project",
   githubUrl: "https://github.com/example/project",
   demoUrl: "https://example.com/demo",

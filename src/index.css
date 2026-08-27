@@ -12,57 +12,57 @@
 
 @layer base {
   :root {
-    --background: 216 82% 4%;
+    --background: 217 57% 9%;
     --foreground: 210 38% 96%;
 
-    --card: 209 72% 9%;
+    --card: 216 48% 13%;
     --card-foreground: 210 38% 96%;
 
-    --popover: 209 68% 8%;
+    --popover: 216 50% 11%;
     --popover-foreground: 210 38% 96%;
 
-    --primary: 172 100% 48%;
-    --primary-foreground: 216 82% 4%;
+    --primary: 188 86% 53%;
+    --primary-foreground: 217 57% 9%;
 
-    --secondary: 204 69% 11%;
+    --secondary: 216 42% 17%;
     --secondary-foreground: 208 28% 90%;
 
-    --muted: 207 48% 12%;
+    --muted: 216 35% 18%;
     --muted-foreground: 211 18% 66%;
 
-    --accent: 210 100% 56%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 43 96% 56%;
+    --accent-foreground: 217 57% 9%;
 
     --destructive: 0 72% 55%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 205 52% 18%;
-    --input: 205 52% 19%;
-    --ring: 172 100% 48%;
+    --border: 213 34% 24%;
+    --input: 213 34% 25%;
+    --ring: 188 86% 53%;
 
     --radius: 0.875rem;
 
-    --glow: 172 100% 48%;
-    --glow-secondary: 210 100% 56%;
-    --surface: 207 64% 10%;
-    --surface-hover: 205 60% 14%;
-    --technology-blue: 210 100% 56%;
-    --technology-green: 151 100% 61%;
+    --glow: 188 86% 53%;
+    --glow-secondary: 43 96% 56%;
+    --surface: 216 47% 14%;
+    --surface-hover: 215 42% 18%;
+    --technology-blue: 188 86% 53%;
+    --technology-green: 43 96% 56%;
 
-    --sidebar-background: 212 76% 6%;
+    --sidebar-background: 217 57% 9%;
     --sidebar-foreground: 210 30% 90%;
-    --sidebar-primary: 172 100% 48%;
-    --sidebar-primary-foreground: 216 82% 4%;
-    --sidebar-accent: 205 62% 13%;
+    --sidebar-primary: 188 86% 53%;
+    --sidebar-primary-foreground: 217 57% 9%;
+    --sidebar-accent: 216 42% 17%;
     --sidebar-accent-foreground: 210 30% 90%;
-    --sidebar-border: 205 50% 17%;
-    --sidebar-ring: 172 100% 48%;
+    --sidebar-border: 213 34% 24%;
+    --sidebar-ring: 188 86% 53%;
 
-    --admin-background: 216 82% 4%;
-    --admin-sidebar: 212 76% 6%;
-    --admin-surface: 209 68% 8%;
-    --admin-surface-elevated: 207 58% 11%;
-    --admin-border: 205 50% 17%;
+    --admin-background: 217 57% 9%;
+    --admin-sidebar: 217 57% 9%;
+    --admin-surface: 216 50% 11%;
+    --admin-surface-elevated: 216 42% 16%;
+    --admin-border: 213 34% 24%;
     --admin-success: 153 70% 45%;
     --admin-warning: 42 92% 58%;
     --admin-danger: 0 72% 58%;
@@ -85,7 +85,7 @@
     background-image:
       radial-gradient(circle at 14% -8%, hsl(var(--technology-blue) / 0.11), transparent 28rem),
       radial-gradient(circle at 86% 12%, hsl(var(--primary) / 0.07), transparent 24rem),
-      linear-gradient(180deg, hsl(216 82% 4%) 0%, hsl(211 76% 5%) 55%, hsl(216 82% 4%) 100%);
+      linear-gradient(180deg, hsl(217 57% 9%) 0%, hsl(216 52% 11%) 55%, hsl(217 57% 9%) 100%);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;

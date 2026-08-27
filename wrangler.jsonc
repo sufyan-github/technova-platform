@@ -1,8 +1,8 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "ruet-iot-club-platform",
+  "name": "technova-platform",
   "main": "worker/index.ts",
-  "compatibility_date": "2026-08-20",
+  "compatibility_date": "2026-08-22",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "upload_source_maps": true,
@@ -18,29 +18,30 @@
     "FRONTEND_ORIGIN": "http://127.0.0.1:8080",
     "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
     "EMAIL_FROM": "no-reply@example.invalid",
-    "CONTACT_AUTHORITY_EMAIL": "ruetiotclub@gmail.com",
-    "SUPER_ADMIN_EMAIL": "abusufyan.cse20@gmail.com",
-    "MEMBERSHIP_EMAIL": "ruetiotclub@gmail.com",
-    "RESEARCH_EMAIL": "ruetiotclub@gmail.com",
-    "PROJECT_EMAIL": "ruetiotclub@gmail.com",
-    "COLLABORATION_EMAIL": "ruetiotclub@gmail.com"
+    "CONTACT_AUTHORITY_EMAIL": "contact@technova.example",
+    "ADMIN_NOTIFICATION_EMAIL": "admin@technova.example",
+    "FIXED_SUPER_ADMIN_EMAILS": "platform-owner@technova.example,operations-owner@technova.example",
+    "MEMBERSHIP_EMAIL": "membership@technova.example",
+    "RESEARCH_EMAIL": "research@technova.example",
+    "PROJECT_EMAIL": "projects@technova.example",
+    "COLLABORATION_EMAIL": "partnerships@technova.example"
   },
   "secrets": {
-    "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "BOOTSTRAP_ADMIN_SECRET"]
+    "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "BOOTSTRAP_ADMIN_SECRET", "TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN", "CONVEX_SITE_URL", "CONVEX_INGEST_TOKEN"]
   },
   "send_email": [{ "name": "EMAIL" }],
   "triggers": { "crons": ["*/5 * * * *"] },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "ruet-iot-club-development",
+      "database_name": "technova-development",
       "migrations_dir": "migrations"
     }
   ],
   "r2_buckets": [
     {
       "binding": "STORAGE",
-      "bucket_name": "ruet-iot-club-development"
+      "bucket_name": "technova-development"
     }
   ],
   "observability": {
@@ -56,82 +57,60 @@
   },
   "env": {
     "staging": {
-      "name": "ruet-iot-club-platform-staging",
+      "name": "technova-platform-staging",
       "vars": {
         "ENVIRONMENT": "staging",
-        "SITE_URL": "https://ruet-iot-club-platform-staging.ruet-iot-club-platform.workers.dev",
-        "FRONTEND_ORIGIN": "https://ruet-iot-club-platform-staging.ruet-iot-club-platform.workers.dev",
+        "SITE_URL": "https://technova-platform-staging.ruet-iot-club-platform.workers.dev",
+        "FRONTEND_ORIGIN": "https://technova-platform-staging.ruet-iot-club-platform.workers.dev",
         "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
         "EMAIL_FROM": "no-reply@staging.example.invalid",
-        "CONTACT_AUTHORITY_EMAIL": "ruetiotclub@gmail.com",
-        "SUPER_ADMIN_EMAIL": "abusufyan.cse20@gmail.com",
-        "MEMBERSHIP_EMAIL": "ruetiotclub@gmail.com",
-        "RESEARCH_EMAIL": "ruetiotclub@gmail.com",
-        "PROJECT_EMAIL": "ruetiotclub@gmail.com",
-        "COLLABORATION_EMAIL": "ruetiotclub@gmail.com"
+        "CONTACT_AUTHORITY_EMAIL": "contact@technova.example",
+        "ADMIN_NOTIFICATION_EMAIL": "admin@technova.example",
+        "FIXED_SUPER_ADMIN_EMAILS": "ruetiotclub@gmail.com,abusufyan.cse20@gmail.com",
+        "MEMBERSHIP_EMAIL": "membership@technova.example",
+        "RESEARCH_EMAIL": "research@technova.example",
+        "PROJECT_EMAIL": "projects@technova.example",
+        "COLLABORATION_EMAIL": "partnerships@technova.example"
       },
       "secrets": {
-        "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "BOOTSTRAP_ADMIN_SECRET"]
+        "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "BOOTSTRAP_ADMIN_SECRET", "TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN", "CONVEX_SITE_URL", "CONVEX_INGEST_TOKEN"]
       },
       "send_email": [{ "name": "EMAIL" }],
       "triggers": { "crons": ["*/5 * * * *"] },
-      "d1_databases": [
-        {
-          "binding": "DB",
-          "database_name": "ruet-iot-club-staging",
-          "database_id": "9ade4800-ee25-4ccd-a6a9-889ea1687f4a",
-          "migrations_dir": "migrations"
-        }
-      ],
+      "d1_databases": [],
       "r2_buckets": [
         {
           "binding": "STORAGE",
-          "bucket_name": "ruet-iot-club-staging"
+          "bucket_name": "technova-staging"
         }
       ]
     },
     "production": {
-      "name": "ruet-iot-club-platform-production",
-      "routes": [
-        {
-          "pattern": "ruetiotclub.org",
-          "custom_domain": true
-        },
-        {
-          "pattern": "www.ruetiotclub.org",
-          "custom_domain": true
-        }
-      ],
+      "name": "technova-platform-production",
       "vars": {
         "ENVIRONMENT": "production",
-        "SITE_URL": "https://ruetiotclub.org",
-        "FRONTEND_ORIGIN": "https://ruetiotclub.org",
-        "TURNSTILE_SITE_KEY": "0x4AAAAAAEXg7pRaP0uW2NHA",
-        "EMAIL_FROM": "no-reply@ruetiotclub.org",
-        "CONTACT_AUTHORITY_EMAIL": "ruetiotclub@gmail.com",
-        "SUPER_ADMIN_EMAIL": "abusufyan.cse20@gmail.com",
-        "MEMBERSHIP_EMAIL": "ruetiotclub@gmail.com",
-        "RESEARCH_EMAIL": "ruetiotclub@gmail.com",
-        "PROJECT_EMAIL": "ruetiotclub@gmail.com",
-        "COLLABORATION_EMAIL": "ruetiotclub@gmail.com"
+        "SITE_URL": "https://technova.example",
+        "FRONTEND_ORIGIN": "https://technova.example",
+        "TURNSTILE_SITE_KEY": "replace-before-production",
+        "EMAIL_FROM": "no-reply@technova.example",
+        "CONTACT_AUTHORITY_EMAIL": "contact@technova.example",
+        "ADMIN_NOTIFICATION_EMAIL": "admin@technova.example",
+        "FIXED_SUPER_ADMIN_EMAILS": "platform-owner@technova.example,operations-owner@technova.example",
+        "MEMBERSHIP_EMAIL": "membership@technova.example",
+        "RESEARCH_EMAIL": "research@technova.example",
+        "PROJECT_EMAIL": "projects@technova.example",
+        "COLLABORATION_EMAIL": "partnerships@technova.example"
       },
       "secrets": {
-        "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "BOOTSTRAP_ADMIN_SECRET"]
+        "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "BOOTSTRAP_ADMIN_SECRET", "TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN", "CONVEX_SITE_URL", "CONVEX_INGEST_TOKEN"]
       },
       "send_email": [{ "name": "EMAIL" }],
       "triggers": { "crons": ["*/5 * * * *"] },
-      "d1_databases": [
-        {
-          "binding": "DB",
-          "database_name": "ruet-iot-club-production",
-          "database_id": "2a3a1234-60ba-4bed-974a-c2a0c08beb68",
-          "migrations_dir": "migrations"
-        }
-      ],
+      "d1_databases": [],
       "r2_buckets": [
         {
           "binding": "STORAGE",
-          "bucket_name": "ruet-iot-club-production"
+          "bucket_name": "technova-production"
         }
       ]
     }

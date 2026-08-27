@@ -84,8 +84,8 @@ export default function Partners() {
   return (
     <Layout>
       <SEO
-        title="Our Partners | RUET IoT Club"
-        description="Meet the institutions, organizations, technology companies, NGOs, and strategic partners working with RUET IoT Club."
+        title="Our Partners | TechNova"
+        description="Meet the institutions, organizations, technology companies, NGOs, and strategic partners working with TechNova."
         path="/partners"
       />
       <section className="py-20">
@@ -93,7 +93,7 @@ export default function Partners() {
           <SectionHeading
             level={1}
             title="Our Partners"
-            subtitle="Organizations helping the RUET IoT community learn, build, research, and create impact"
+            subtitle="Organizations helping the TechNova community learn, build, research, and create impact"
           />
           <div className="mx-auto mb-12 grid max-w-4xl gap-3 rounded-2xl border border-border/60 bg-card/40 p-4 md:grid-cols-[1fr_16rem]">
             <label className="relative">

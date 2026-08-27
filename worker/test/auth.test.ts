@@ -56,7 +56,7 @@ describe("Phase 2 authentication and accounts", () => {
     const password = "a long and secure passphrase 2026";
     const registration = await request<{ verificationRequired: boolean }>("/auth/register", {
       method: "POST",
-      body: { email, password, displayName: "Phase Two User", institution: "RUET", department: "CSE", professionalStatus: "STUDENT", consent: true, turnstileToken: "test-turnstile-pass" },
+      body: { email, password, displayName: "Phase Two User", institution: "TechNova", department: "CSE", professionalStatus: "STUDENT", consent: true, turnstileToken: "test-turnstile-pass" },
     });
     expect(registration.response.status).toBe(201);
     expect(registration.body.data?.verificationRequired).toBe(true);
@@ -132,7 +132,7 @@ describe("Phase 2 authentication and accounts", () => {
     const newPassword = "a replacement secure passphrase 2026";
     await request("/auth/register", {
       method: "POST",
-      body: { email, password: oldPassword, displayName: "Reset User", institution: "RUET", department: "CSE", professionalStatus: "STUDENT", consent: true, turnstileToken: "test-turnstile-pass" },
+      body: { email, password: oldPassword, displayName: "Reset User", institution: "TechNova", department: "CSE", professionalStatus: "STUDENT", consent: true, turnstileToken: "test-turnstile-pass" },
     });
     const account = await env.DB.prepare("SELECT id FROM users WHERE primary_email_normalized = ?")
       .bind(email)
@@ -171,7 +171,7 @@ describe("Phase 2 authentication and accounts", () => {
     const password = "deletion test secure passphrase";
     await request("/auth/register", {
       method: "POST",
-      body: { email, password, displayName: "Deletion User", institution: "RUET", department: "CSE", professionalStatus: "STUDENT", consent: true, turnstileToken: "test-turnstile-pass" },
+      body: { email, password, displayName: "Deletion User", institution: "TechNova", department: "CSE", professionalStatus: "STUDENT", consent: true, turnstileToken: "test-turnstile-pass" },
     });
     const account = await env.DB.prepare("SELECT id FROM users WHERE primary_email_normalized = ?")
       .bind(email)

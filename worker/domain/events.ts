@@ -137,7 +137,7 @@ export const eventSchema = z
         (value) => value === "" || /^01\d{9}$/u.test(value),
         "Use a valid Bangladeshi mobile number.",
       )
-      .default("01580352238"),
+      .default(""),
     registrationStatus: z
       .enum(["UPCOMING", "OPEN", "CLOSED", "FULL"])
       .optional(),
@@ -146,7 +146,7 @@ export const eventSchema = z
       .nullable()
       .optional()
       .default(null),
-    organizer: z.string().trim().min(2).max(200).default("RUET IoT Club"),
+    organizer: z.string().trim().min(2).max(200).default("TechNova"),
     organizerPersonId: idSchema.nullable().optional().default(null),
     coOrganizers: textList,
     coOrganizerIds: idList,

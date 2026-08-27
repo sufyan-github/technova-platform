@@ -194,14 +194,13 @@ const CourseDetail = () => {
                   {(paymentMethod === "bKash" || paymentMethod === "Nagad" || paymentMethod === "Rocket") && (
                     <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 text-sm text-muted-foreground">
                       <p>Send <strong className="text-foreground">৳{course.price}</strong> to:</p>
-                      <p className="text-primary font-mono text-lg font-bold mt-1">+8801580352238</p>
-                      <p className="text-xs mt-1">({paymentMethod} Personal) — Use "Send Money" option and note the Transaction ID.</p>
+                      <p className="text-primary text-sm font-semibold mt-1">Payment instructions are not configured.</p>
                     </div>
                   )}
                   {paymentMethod === "Cash" && (
                     <div className="p-3 rounded-lg bg-yellow-500/5 border border-yellow-500/20 text-sm text-muted-foreground">
                       <p className="font-semibold text-yellow-400">💵 Cash Payment</p>
-                      <p className="text-xs mt-1">Pay <strong className="text-foreground">৳{course.price}</strong> directly to the club admin. An unpaid payslip will be generated for tracking.</p>
+                      <p className="text-xs mt-1">Pay <strong className="text-foreground">৳{course.price}</strong> only through an authorised TechNova administrator. An unpaid payslip will be generated for tracking.</p>
                     </div>
                   )}
                   {paymentMethod !== "Cash" && (
@@ -223,7 +222,7 @@ const CourseDetail = () => {
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
                   {registration.payment_status === "unpaid"
-                    ? "Please pay cash to the club admin to confirm enrollment."
+                    ? "Please pay cash to an authorised TechNova administrator to confirm enrolment."
                     : "Your enrollment will be confirmed once payment is verified."}
                 </p>
               </div>

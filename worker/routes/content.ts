@@ -1181,7 +1181,7 @@ contentRoutes.delete(
         reason: "Administrator archived an unused media object.",
       }),
     ]);
-    if ((result[0]?.meta.changes ?? 0) !== 1)
+    if ((result[0]?.meta.changes ?? 0) < 1)
       throw new AppError({
         code: "MEDIA_NOT_FOUND",
         message: "The media object was not found.",

@@ -106,7 +106,7 @@ function certificateView(row: CertificateRow) {
     certificateUrl: row.certificate_url,
     revokedAt: row.revoked_at,
     revocationReason: row.revocation_reason,
-    issuingOrganization: "RUET IoT Club",
+    issuingOrganization: "TechNova",
     domainType: row.domain_type,
     eventId: row.event_id,
     eventRegistrationId: row.event_registration_id,
@@ -123,7 +123,7 @@ function publicCertificateView(row: CertificateRow) {
     completionDate: row.completion_date,
     issuedAt: row.issued_at,
     certificateUrl: row.certificate_url,
-    issuingOrganization: "RUET IoT Club",
+    issuingOrganization: "TechNova",
     domainType: row.domain_type,
   };
 }
@@ -291,7 +291,7 @@ certificateRoutes.post(
     const number = `RIOT-${year}-${String(sequence).padStart(6, "0")}`;
     const now = new Date().toISOString();
     const completionDate = typeof enrollment.completion_date === "string" ? enrollment.completion_date : now;
-    const courseTitle = typeof course.title === "string" ? course.title : request.domain_type === "EVENT" ? "RUET IoT Club Event" : "RUET IoT Club Course";
+    const courseTitle = typeof course.title === "string" ? course.title : request.domain_type === "EVENT" ? "TechNova Event" : "TechNova Course";
     const certificateUrl = `/certificate/${certificateId}`;
     const legacyData = { user_id: request.user_id, course_id: request.course_id, certificate_number: number, issued_at: now, completion_date: completionDate, status: "issued" };
     await context.env.DB.batch([

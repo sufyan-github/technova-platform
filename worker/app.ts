@@ -21,9 +21,11 @@ import { sitemapRoutes } from "./routes/sitemap";
 import { blogRoutes } from "./routes/blogs";
 import { eventRoutes } from "./routes/events";
 import type { AppEnvironment } from "./types";
+import { databaseConnection } from "./middleware/database";
 
 export const app = new Hono<AppEnvironment>();
 
+app.use("*", databaseConnection());
 app.use("*", requestContext());
 app.use("*", securityHeaders());
 app.use("*", async (context, next) => {
@@ -163,7 +165,7 @@ app.get("/api/v1", (context) =>
   context.json(
     success(
       {
-        service: "RUET IoT Club API",
+        service: "TechNova API",
         version: "v1",
         documentation: "/docs/architecture",
       },

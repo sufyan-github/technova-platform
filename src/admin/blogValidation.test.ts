@@ -4,10 +4,10 @@ import { meaningfulBlogText, validateBlog } from "./blogValidation";
 const complete = {
   title: "Building the future",
   slug: "building-the-future",
-  excerpt: "RUET IoT Club",
+  excerpt: "TechNova",
   featuredImageUrl: "/api/v1/media/files/website/example.png",
   contentHtml: "<h2>Technology</h2><p>Technology is changing.</p>",
-  authorName: "RUET IoT Club",
+  authorName: "TechNova",
   category: "IoT",
   publicationDate: "2026-08-22T06:10:00.000Z",
   seoTitle: "IoT",

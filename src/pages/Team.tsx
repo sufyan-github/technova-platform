@@ -11,7 +11,7 @@ import { apiRequest } from "@/lib/api";
 
 const CATEGORY_ORDER = ["Executive Board", "Advisory Board", "Core Team"];
 const CATEGORY_SUBTITLES: Record<string, string> = {
-  "Executive Board": "Leading the vision and operations of RUET IoT Club",
+  "Executive Board": "Leading the vision and operations of TechNova",
   "Advisory Board": "Faculty advisors and mentors guiding our journey",
   "Core Team": "The working teams powering our initiatives",
 };
@@ -126,10 +126,10 @@ const Team = () => {
 
   return (
     <Layout>
-      <SEO title="Executive Board & Team | RUET IoT Club" description="Meet the executive board, advisors, and core team members leading RUET IoT Club's research and community initiatives." path="/team" />
+      <SEO title="Executive Board & Team | TechNova" description="Meet the executive board, advisors, and core team members leading TechNova's research and community initiatives." path="/team" />
       <section className="py-24">
         <div className="container max-w-6xl">
-          <SectionHeading level={1} title="Our People" subtitle="Meet the team and members driving RUET IoT Club" />
+          <SectionHeading level={1} title="Our People" subtitle="Meet the team and members driving TechNova" />
 
           <div className="mx-auto mb-10 grid max-w-4xl grid-cols-2 gap-3 md:grid-cols-4">
             {[

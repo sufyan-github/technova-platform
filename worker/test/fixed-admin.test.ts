@@ -41,8 +41,8 @@ describe("fixed Cloudflare super administrators", () => {
     const secondPassword = "temporary admin password beta 2026";
     const payload = {
       accounts: [
-        { email: "ruetiotclub@gmail.com", displayName: "RUET IoT Club", password: firstPassword },
-        { email: "abusufyan.cse20@gmail.com", displayName: "Md Abu Sufyan", password: secondPassword },
+        { email: "platform-owner@test.invalid", displayName: "TechNova", password: firstPassword },
+        { email: "operations-owner@test.invalid", displayName: "Operations Owner", password: secondPassword },
       ],
       reason: "Provision the two fixed production super administrators",
     };
@@ -52,6 +52,20 @@ describe("fixed Cloudflare super administrators", () => {
     });
     expect(denied.response.status).toBe(403);
 
+    const notAllowlisted = await request("/internal/provision-fixed-super-admins", {
+      method: "POST",
+      body: {
+        ...payload,
+        accounts: [
+          payload.accounts[0],
+          { ...payload.accounts[1], email: "unexpected-owner@test.invalid" },
+        ],
+      },
+      bootstrapSecret: env.BOOTSTRAP_ADMIN_SECRET,
+    });
+    expect(notAllowlisted.response.status).toBe(422);
+    expect(notAllowlisted.body.code).toBe("FIXED_SUPER_ADMIN_NOT_ALLOWLISTED");
+
     const provisioned = await request<Array<{ email: string }>>("/internal/provision-fixed-super-admins", {
       method: "POST", body: payload, bootstrapSecret: env.BOOTSTRAP_ADMIN_SECRET,
     });
@@ -60,7 +74,7 @@ describe("fixed Cloudflare super administrators", () => {
     expect(await env.DB.prepare("SELECT COUNT(*) AS count FROM password_credentials WHERE must_change_password = 1").first<number>("count")).toBe(2);
 
     const login = await request<{ user: { mustChangePassword: boolean }; csrfToken: string }>("/auth/login", {
-      method: "POST", body: { email: "ruetiotclub@gmail.com", password: firstPassword },
+      method: "POST", body: { email: "platform-owner@test.invalid", password: firstPassword },
     });
     expect(login.response.status).toBe(200);
     expect(login.body.data?.user.mustChangePassword).toBe(true);
@@ -78,13 +92,13 @@ describe("fixed Cloudflare super administrators", () => {
     });
     expect(changed.response.status).toBe(200);
     expect((await request("/admin/rbac/roles", { cookie })).response.status).toBe(200);
-    expect((await request("/auth/login", { method: "POST", body: { email: "ruetiotclub@gmail.com", password: firstPassword } })).response.status).toBe(401);
+    expect((await request("/auth/login", { method: "POST", body: { email: "platform-owner@test.invalid", password: firstPassword } })).response.status).toBe(401);
 
     const content = await request("/admin/projects/featured-sensor", {
       method: "PUT", cookie, csrf: login.body.data!.csrfToken,
       body: {
         title: "Cloudflare Sensor Network", shortDescription: "Stored in Cloudflare D1.", description: "Stored in D1",
-        projectStatus: "ONGOING", publicationStatus: "PUBLISHED", category: "IoT", projectLead: "RUET IoT Club",
+        projectStatus: "ONGOING", publicationStatus: "PUBLISHED", category: "IoT", projectLead: "TechNova",
         teamMembers: [], coverImage: null, gallery: [], technologies: [], tags: [], objectives: [], features: [], outcomes: "",
         partners: [], sortOrder: 1, advanced: {},
       },
@@ -119,11 +133,11 @@ describe("fixed Cloudflare super administrators", () => {
 
     const heroId = "managed-hero-slide";
     const heroData = {
-      title: "Connected innovation at RUET",
+      title: "Connected innovation at TechNova",
       description: "A content-managed Hero Slide backed by D1 and R2.",
       image_key: uploaded.data!.key,
       image_url: uploaded.data!.url,
-      image_alt: "Students collaborating in the RUET IoT laboratory",
+      image_alt: "Students collaborating in the TechNova laboratory",
     };
     const draft = await request(`/admin/content/hero_slides/${heroId}`, {
       method: "PUT", cookie, csrf: login.body.data!.csrfToken,
@@ -142,7 +156,7 @@ describe("fixed Cloudflare super administrators", () => {
 
     const publishedHero = await request(`/admin/content/hero_slides/${heroId}`, {
       method: "PUT", cookie, csrf: login.body.data!.csrfToken,
-      body: { data: { ...heroData, title: "Connected innovation at RUET — published" }, status: "PUBLISHED", sortOrder: 2 },
+      body: { data: { ...heroData, title: "Connected innovation at TechNova — published" }, status: "PUBLISHED", sortOrder: 2 },
     });
     expect(publishedHero.response.status).toBe(200);
     const publicHeroes = await request<{ items: Array<{ id: string; image_key: string; image_url: string }> }>("/data/query", {
@@ -166,7 +180,7 @@ describe("fixed Cloudflare super administrators", () => {
 
     const removedAssociation = await request(`/admin/content/hero_slides/${heroId}`, {
       method: "PUT", cookie, csrf: login.body.data!.csrfToken,
-      body: { data: { title: "Connected innovation at RUET", description: heroData.description }, status: "DRAFT", sortOrder: 2 },
+      body: { data: { title: "Connected innovation at TechNova", description: heroData.description }, status: "DRAFT", sortOrder: 2 },
     });
     expect(removedAssociation.response.status).toBe(200);
     expect(await env.STORAGE.get(uploaded.data!.key)).not.toBeNull();
@@ -174,7 +188,7 @@ describe("fixed Cloudflare super administrators", () => {
 
     const fixed = await env.DB.prepare(
       `SELECT u.id, ur.id AS assignment_id FROM users u JOIN user_roles ur ON ur.user_id = u.id
-       WHERE u.primary_email_normalized = 'ruetiotclub@gmail.com' AND ur.role_id = 'role:SUPER_ADMIN'`,
+       WHERE u.primary_email_normalized = 'platform-owner@test.invalid' AND ur.role_id = 'role:SUPER_ADMIN'`,
     ).first<{ id: string; assignment_id: string }>();
     await expect(env.DB.prepare("UPDATE users SET status = 'SUSPENDED' WHERE id = ?").bind(fixed!.id).run())
       .rejects.toThrow(/fixed super administrator account is immutable/iu);

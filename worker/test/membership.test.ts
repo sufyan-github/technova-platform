@@ -129,7 +129,7 @@ describe.sequential("Phase 4 membership and volunteer system", () => {
 
     const forgedIdentity = await request("/membership/apply", {
       method: "POST", identity: applicant, idempotencyKey: "membership-forged-id-attempt",
-      body: { ...membershipInput, membershipNumber: "RUET-IOT-21-999" },
+      body: { ...membershipInput, membershipNumber: "TechNova-IOT-21-999" },
     });
     expect(forgedIdentity.response.status).toBe(422);
     expect(forgedIdentity.body.code).toBe("VALIDATION_ERROR");
@@ -262,7 +262,7 @@ describe.sequential("Phase 4 membership and volunteer system", () => {
     await env.DB.prepare(
       `INSERT INTO memberships
         (id, application_id, user_id, membership_type_id, membership_number, batch, issue_date, start_date, end_date, status)
-       VALUES (?, ?, ?, 'membership-type:CLUB_MEMBER', 'RUET-IOT-20-001', '20', '2025-08-21', '2025-08-21', '2026-08-21', 'EXPIRING_SOON')`,
+       VALUES (?, ?, ?, 'membership-type:CLUB_MEMBER', 'TechNova-IOT-20-001', '20', '2025-08-21', '2025-08-21', '2026-08-21', 'EXPIRING_SOON')`,
     ).bind(membershipId, membershipApplicationId, member.id).run();
 
     const renewalKey = "membership-renewal-phase4-0001";
@@ -293,7 +293,7 @@ describe.sequential("Phase 4 membership and volunteer system", () => {
     await env.DB.prepare(
       `INSERT INTO volunteers
         (id, application_id, user_id, volunteer_program_id, volunteer_number, issue_year, issue_date, start_date, end_date, status)
-       VALUES (?, ?, ?, 'volunteer-program:COMMUNITY_VOLUNTEER', 'RUET-IOT-CV-25-001', 2025, '2025-08-21', '2025-08-21', '2026-08-21', 'ACTIVE')`,
+       VALUES (?, ?, ?, 'volunteer-program:COMMUNITY_VOLUNTEER', 'TechNova-IOT-CV-25-001', 2025, '2025-08-21', '2025-08-21', '2026-08-21', 'ACTIVE')`,
     ).bind(volunteerId, volunteerApplicationId, volunteer.id).run();
 
     const closureKey = "volunteer-closure-phase4-0001";
@@ -310,9 +310,9 @@ describe.sequential("Phase 4 membership and volunteer system", () => {
     expect(await env.DB.prepare("SELECT status FROM volunteers WHERE id = ?").bind(volunteerId).first<string>("status"))
       .toBe("CLOSURE_REQUESTED");
 
-    await expect(env.DB.prepare("UPDATE memberships SET membership_number = 'RUET-IOT-20-999' WHERE id = ?").bind(membershipId).run())
+    await expect(env.DB.prepare("UPDATE memberships SET membership_number = 'TechNova-IOT-20-999' WHERE id = ?").bind(membershipId).run())
       .rejects.toThrow(/membership identity fields are immutable/iu);
-    await expect(env.DB.prepare("UPDATE volunteers SET volunteer_number = 'RUET-IOT-CV-25-999' WHERE id = ?").bind(volunteerId).run())
+    await expect(env.DB.prepare("UPDATE volunteers SET volunteer_number = 'TechNova-IOT-CV-25-999' WHERE id = ?").bind(volunteerId).run())
       .rejects.toThrow(/volunteer identity fields are immutable/iu);
     await expect(env.DB.prepare("DELETE FROM volunteer_applications WHERE id = ?").bind(volunteerApplicationId).run())
       .rejects.toThrow(/cannot be hard deleted/iu);

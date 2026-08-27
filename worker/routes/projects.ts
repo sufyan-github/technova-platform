@@ -6,7 +6,7 @@ import { createAuditStatement } from "../db/audit";
 import { success } from "../lib/api-envelope";
 import { AppError } from "../lib/app-error";
 import { requirePermission } from "../middleware/authorization";
-import type { AppEnvironment } from "../types";
+import type { AppEnvironment, RuntimeBindings } from "../types";
 
 const PROJECT_COLLECTION = "projects";
 const managedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -144,7 +144,7 @@ function storedProject(row: ProjectRow): Record<string, unknown> {
   };
 }
 
-async function canonicalImages(env: Env, input: z.infer<typeof projectWriteSchema>): Promise<{ cover: Record<string, unknown> | null; gallery: Array<Record<string, unknown>> }> {
+async function canonicalImages(env: RuntimeBindings, input: z.infer<typeof projectWriteSchema>): Promise<{ cover: Record<string, unknown> | null; gallery: Array<Record<string, unknown>> }> {
   const byKey = new Map<string, z.infer<typeof mediaReferenceSchema>>();
   for (const image of [...input.gallery, ...(input.coverImage ? [input.coverImage] : [])]) byKey.set(image.key, image);
   if (byKey.size === 0) return { cover: null, gallery: [] };
@@ -375,7 +375,7 @@ projectRoutes.post(
       ).bind(now, now, user.id, id, PROJECT_COLLECTION),
       createAuditStatement(context.env.DB, { requestId: context.get("requestId"), actorId: user.id, action: "PROJECT_ARCHIVED", entityType: "PROJECT", entityId: id }),
     ]);
-    if ((result[0]?.meta.changes ?? 0) !== 1) throw new AppError({ code: "PROJECT_UPDATE_CONFLICT", message: "The project changed while it was being archived. Please refresh and try again.", status: 409 });
+    if ((result[0]?.meta.changes ?? 0) < 1) throw new AppError({ code: "PROJECT_UPDATE_CONFLICT", message: "The project changed while it was being archived. Please refresh and try again.", status: 409 });
     return context.json(success({ id, archived: true }, context.get("requestId")));
   },
 );

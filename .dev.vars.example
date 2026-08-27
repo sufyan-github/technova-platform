@@ -2,3 +2,9 @@
 SESSION_SECRET=replace-with-at-least-32-random-bytes
 TURNSTILE_SECRET=replace-with-cloudflare-turnstile-secret
 BOOTSTRAP_ADMIN_SECRET=replace-with-at-least-32-random-bytes-then-rotate-and-store-securely
+
+# Optional locally. Required in staging and production.
+TURSO_DATABASE_URL=
+TURSO_AUTH_TOKEN=
+CONVEX_SITE_URL=
+CONVEX_INGEST_TOKEN=
