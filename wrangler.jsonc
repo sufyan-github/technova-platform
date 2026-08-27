@@ -60,8 +60,8 @@
       "name": "technova-platform-staging",
       "vars": {
         "ENVIRONMENT": "staging",
-        "SITE_URL": "https://staging.technova.example",
-        "FRONTEND_ORIGIN": "https://staging.technova.example",
+        "SITE_URL": "https://technova-platform-staging.ruet-iot-club-platform.workers.dev",
+        "FRONTEND_ORIGIN": "https://technova-platform-staging.ruet-iot-club-platform.workers.dev",
         "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
         "EMAIL_FROM": "no-reply@staging.example.invalid",
         "CONTACT_AUTHORITY_EMAIL": "contact@technova.example",

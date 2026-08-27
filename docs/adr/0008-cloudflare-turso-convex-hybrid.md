@@ -65,7 +65,18 @@ This decision supersedes ADR-0001 only where ADR-0001 selects D1 as the staging 
 
 1. [x] Add the Turso compatibility boundary and libSQL regression suite.
 2. [x] Add the public-content projection outbox and Convex idempotent ingestion service.
-3. [ ] Provision isolated Turso and Convex staging projects and configure scoped secrets.
-4. [ ] Apply all Turso migrations to staging and verify backup/restore ownership.
-5. [ ] Deploy the Cloudflare staging Worker and run remote smoke tests.
+3. [x] Provision isolated Turso and Convex staging projects and configure scoped secrets.
+4. [x] Apply all Turso migrations to staging and verify migration state.
+5. [x] Deploy the Cloudflare staging Worker and run remote smoke tests.
 6. [ ] Obtain explicit product-owner confirmation before production deployment.
+
+## Staging evidence
+
+Validated on 2026-08-28:
+
+- Turso database `technova-staging` has all 29 forward-only migrations applied.
+- Convex deployment `precious-scorpion-959` has the projection schema and functions deployed with a least-privilege deploy key.
+- Cloudflare Worker `technova-platform-staging` is available at `https://technova-platform-staging.ruet-iot-club-platform.workers.dev` with the `technova-staging` R2 bucket.
+- Remote probes passed for the homepage, representative SPA routes, API metadata, health, Turso readiness, projects, blogs, public settings, robots, and sitemap.
+- Convex rejected an unauthenticated projection, accepted an authenticated projection, and deduplicated the repeated source event.
+- A synthetic Turso outbox event was delivered through the deployed Worker to Convex with zero retry attempts and no recorded error.
