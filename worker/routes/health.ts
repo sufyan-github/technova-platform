@@ -23,14 +23,19 @@ healthRoutes.get("/ready", async (context) => {
     const database = await context.env.DB.prepare("SELECT 1 AS ready").first<{ ready: number }>();
 
     if (database?.ready !== 1) {
-      throw new Error("D1 readiness query returned an unexpected result");
+      throw new Error("Database readiness query returned an unexpected result");
     }
 
     return context.json(
       success(
         {
           status: "ready",
-          checks: { database: "ok", objectStorageBinding: "configured" },
+          checks: {
+            database: "ok",
+            databaseProvider: context.env.TURSO_DATABASE_URL ? "turso" : "local-d1",
+            objectStorageBinding: "configured",
+            realtimeProjection: context.env.CONVEX_SITE_URL ? "configured" : "disabled",
+          },
           timestamp: new Date().toISOString(),
         },
         context.get("requestId"),

@@ -23,7 +23,9 @@ export interface AuthenticatedSession {
   expiresAt: string;
 }
 
+export type RuntimeBindings = Env & { DB: D1Database };
+
 export type AppEnvironment = {
-  Bindings: Env;
+  Bindings: RuntimeBindings;
   Variables: RequestVariables;
 };

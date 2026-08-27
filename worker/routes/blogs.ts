@@ -11,7 +11,7 @@ import { success } from "../lib/api-envelope";
 import { AppError } from "../lib/app-error";
 import { sanitizeBlogHtml } from "../lib/sanitize-blog-html";
 import { requirePermission } from "../middleware/authorization";
-import type { AppEnvironment } from "../types";
+import type { AppEnvironment, RuntimeBindings } from "../types";
 
 export const blogRoutes = new Hono<AppEnvironment>();
 
@@ -112,7 +112,7 @@ function managedMediaKey(value: string | null | undefined) {
 }
 
 async function verifiedHeroImage(
-  env: Env,
+  env: RuntimeBindings,
   value: string | null | undefined,
 ) {
   if (!value) return null;
@@ -670,7 +670,7 @@ blogRoutes.delete(
         reason: input.reason,
       }),
     ]);
-    if ((result[0]?.meta.changes ?? 0) !== 1)
+    if ((result[0]?.meta.changes ?? 0) < 1)
       throw new AppError({
         code: "BLOG_NOT_FOUND",
         message: "Blog post not found.",

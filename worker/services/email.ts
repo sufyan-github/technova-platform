@@ -225,7 +225,7 @@ export function insertEmailStatement(db: D1Database, record: EmailQueueRecord): 
     );
 }
 
-export async function dispatchPendingEmails(env: Env): Promise<void> {
+export async function dispatchPendingEmails(env: Env & { DB: D1Database }): Promise<void> {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM auth_rate_limits WHERE expires_at < ?").bind(Date.now()),
     env.DB.prepare("DELETE FROM command_idempotency WHERE expires_at < ?").bind(new Date().toISOString()),

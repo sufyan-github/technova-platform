@@ -19,7 +19,7 @@ import {
   submissionVerificationEmail,
 } from "../services/email";
 import { enforceTurnstile } from "../services/turnstile";
-import type { AppEnvironment } from "../types";
+import type { AppEnvironment, RuntimeBindings } from "../types";
 import {
   alumniSubmissionSchema,
   collaborationSubmissionSchema,
@@ -340,7 +340,7 @@ function authorityRecipients(env: Env, type: SubmissionType): string[] {
 }
 
 async function authorityEmailStatements(
-  env: Env,
+  env: RuntimeBindings,
   submission: SubmissionRow,
 ): Promise<D1PreparedStatement[]> {
   const payload = authoritySubmissionEmail({
